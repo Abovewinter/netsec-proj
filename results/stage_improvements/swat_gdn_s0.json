@@ -1,0 +1,2663 @@
+{
+  "config": {
+    "dataset": "swat",
+    "model": "gdn",
+    "seed": 0,
+    "epochs": null,
+    "quick": false,
+    "config_from": null,
+    "norm_stats": null,
+    "norm_window": null,
+    "drift_tol": null,
+    "tag": "",
+    "reuse": false,
+    "reuse_tag": null,
+    "model_kwargs": {
+      "window": 5,
+      "embed_dim": 64,
+      "topk": 15,
+      "epochs": 50,
+      "patience": 10,
+      "batch": 32,
+      "lr": 0.001,
+      "smooth": 3,
+      "norm_stats": "val",
+      "seed": 0,
+      "norm_window": 8640,
+      "norm_gate": true
+    },
+    "n_train": 42606,
+    "n_test": 44991,
+    "n_sensors": 51
+  },
+  "train_seconds": 113.70180439949036,
+  "history": [
+    [
+      0.041852748863108184,
+      0.02554571069777012
+    ],
+    [
+      0.022655044354860238,
+      0.015423228032886982
+    ],
+    [
+      0.017273765420882426,
+      0.011010752990841866
+    ],
+    [
+      0.01758367884288963,
+      0.01354113221168518
+    ],
+    [
+      0.017781900585371758,
+      0.00848569255322218
+    ],
+    [
+      0.013980232231107855,
+      0.008696729317307472
+    ],
+    [
+      0.013865450019497946,
+      0.009125309064984322
+    ],
+    [
+      0.014090430515394993,
+      0.008738288655877113
+    ],
+    [
+      0.013466827122924857,
+      0.007895191200077534
+    ],
+    [
+      0.013722126776793384,
+      0.009137582033872604
+    ],
+    [
+      0.013629624463420349,
+      0.0115386713296175
+    ],
+    [
+      0.013730159141623486,
+      0.009685343131422997
+    ],
+    [
+      0.013280400667837219,
+      0.01019218284636736
+    ],
+    [
+      0.013079123818375357,
+      0.008990120142698288
+    ],
+    [
+      0.01315760483858987,
+      0.013780800625681877
+    ],
+    [
+      0.012859121664922363,
+      0.008947616443037987
+    ],
+    [
+      0.013041424481987174,
+      0.00883013941347599
+    ],
+    [
+      0.013043491490343888,
+      0.011043448001146317
+    ],
+    [
+      0.014305216708371801,
+      0.012270307168364525
+    ]
+  ],
+  "metrics": {
+    "best_f1": {
+      "threshold": 12620.01205614672,
+      "precision": 0.9875326181501884,
+      "recall": 0.6233528550512445,
+      "f1": 0.764276898911702,
+      "pa_precision": 0.9888831437435367,
+      "pa_recall": 0.7000366032210834,
+      "pa_f1": 0.8197599657093869,
+      "event_recall": 0.17142857142857143,
+      "event_precision": 1.0,
+      "composite_f1": 0.2921431838975297,
+      "ttd_median_s": 60.0,
+      "ttd_mean_s": 698.3333333333334,
+      "n_events": 35,
+      "n_detected": 6,
+      "n_alarm_segments": 6,
+      "roc_auc": 0.804939020683862,
+      "pr_auc": 0.7165154331886161
+    },
+    "val_max": {
+      "threshold": 87.46033266697988,
+      "precision": 0.14529838060302408,
+      "recall": 0.8916544655929722,
+      "f1": 0.2498781895114759,
+      "pa_precision": 0.14705357142857142,
+      "pa_recall": 0.9042825768667643,
+      "pa_f1": 0.2529694859717387,
+      "event_recall": 0.7142857142857143,
+      "event_precision": 0.35714285714285715,
+      "composite_f1": 0.24147621667434915,
+      "ttd_median_s": 0.0,
+      "ttd_mean_s": 8.0,
+      "n_events": 35,
+      "n_detected": 25,
+      "n_alarm_segments": 28,
+      "roc_auc": 0.804939020683862,
+      "pr_auc": 0.7165154331886161
+    },
+    "val_q999": {
+      "threshold": 83.73155416961718,
+      "precision": 0.1453271724549113,
+      "recall": 0.892203513909224,
+      "f1": 0.2499423210028455,
+      "pa_precision": 0.1476647739096828,
+      "pa_recall": 0.9090409956076134,
+      "pa_f1": 0.2540599984655124,
+      "event_recall": 0.7428571428571429,
+      "event_precision": 0.3333333333333333,
+      "composite_f1": 0.24309667767873838,
+      "ttd_median_s": 0.0,
+      "ttd_mean_s": 11.153846153846153,
+      "n_events": 35,
+      "n_detected": 26,
+      "n_alarm_segments": 36,
+      "roc_auc": 0.804939020683862,
+      "pr_auc": 0.7165154331886161
+    },
+    "val_q999_persist": {
+      "threshold": 0.5,
+      "precision": 0.14518005788107527,
+      "recall": 0.8905563689604685,
+      "f1": 0.24966009081347323,
+      "pa_precision": 0.14708859252202905,
+      "pa_recall": 0.9042825768667643,
+      "pa_f1": 0.2530213027447767,
+      "event_recall": 0.7142857142857143,
+      "event_precision": 0.8,
+      "composite_f1": 0.2413127891810937,
+      "ttd_median_s": 0.0,
+      "ttd_mean_s": 30.0,
+      "n_events": 35,
+      "n_detected": 25,
+      "n_alarm_segments": 10,
+      "roc_auc": 0.5828550306866248,
+      "pr_auc": 0.14258257239036962
+    },
+    "stage_q999": {
+      "threshold": 0.5,
+      "precision": 0.14337272251004132,
+      "recall": 0.9015373352855052,
+      "f1": 0.24740093415699863,
+      "pa_precision": 0.1467254225495028,
+      "pa_recall": 0.9262445095168375,
+      "pa_f1": 0.2533223214956078,
+      "event_recall": 0.7714285714285715,
+      "event_precision": 0.07462686567164178,
+      "composite_f1": 0.2418051116468317,
+      "ttd_median_s": 0.0,
+      "ttd_mean_s": 7.777777777777778,
+      "n_events": 35,
+      "n_detected": 27,
+      "n_alarm_segments": 201,
+      "roc_auc": 0.5784661908547343,
+      "pr_auc": 0.14121380934931538
+    },
+    "stage_q999_persist": {
+      "threshold": 0.5,
+      "precision": 0.14377556984219755,
+      "recall": 0.9004392386530015,
+      "f1": 0.24795887511339584,
+      "pa_precision": 0.14494995184871742,
+      "pa_recall": 0.9090409956076134,
+      "pa_f1": 0.2500314615791196,
+      "event_recall": 0.7428571428571429,
+      "event_precision": 0.2564102564102564,
+      "composite_f1": 0.2409221033599518,
+      "ttd_median_s": 0.0,
+      "ttd_mean_s": 5.384615384615385,
+      "n_events": 35,
+      "n_detected": 26,
+      "n_alarm_segments": 39,
+      "roc_auc": 0.5795868872699318,
+      "pr_auc": 0.14155247179592875
+    },
+    "stage_fw": {
+      "threshold": 0.5,
+      "precision": 0.14580365622032287,
+      "recall": 0.8991581259150805,
+      "f1": 0.2509193054136874,
+      "pa_precision": 0.1495390615766458,
+      "pa_recall": 0.9262445095168375,
+      "pa_f1": 0.2575048336216546,
+      "event_recall": 0.7714285714285715,
+      "event_precision": 0.22,
+      "composite_f1": 0.24525328011078373,
+      "ttd_median_s": 0.0,
+      "ttd_mean_s": 11.11111111111111,
+      "n_events": 35,
+      "n_detected": 27,
+      "n_alarm_segments": 50,
+      "roc_auc": 0.5854861644324814,
+      "pr_auc": 0.14334743610184128
+    },
+    "stage_fw_persist": {
+      "threshold": 0.5,
+      "precision": 0.14587480317299978,
+      "recall": 0.8986090775988287,
+      "f1": 0.2510032461723283,
+      "pa_precision": 0.14731878040099655,
+      "pa_recall": 0.9090409956076134,
+      "pa_f1": 0.25354772843287393,
+      "event_recall": 0.7428571428571429,
+      "event_precision": 0.6153846153846154,
+      "composite_f1": 0.24386237038961436,
+      "ttd_median_s": 0.0,
+      "ttd_mean_s": 5.769230769230769,
+      "n_events": 35,
+      "n_detected": 26,
+      "n_alarm_segments": 13,
+      "roc_auc": 0.5856417260385167,
+      "pr_auc": 0.14339799615007628
+    }
+  },
+  "stage_alarms": {
+    "stages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "thresholds": {
+      "1": 18.276712577903744,
+      "2": 83.53845626854955,
+      "3": 61.73589174420447,
+      "4": 8.095932572245387,
+      "5": 8.67833870260958,
+      "6": 91.96341204136304
+    },
+    "thresholds_fw": {
+      "1": 22.48742775198569,
+      "2": 84.05597152086875,
+      "3": 79.09308397715866,
+      "4": 11.00004120150595,
+      "5": 9.15304197596953,
+      "6": 91.96917866357413
+    }
+  },
+  "stage_localisation": {
+    "stage_q999": {
+      "n_events": 35,
+      "n_known": 33,
+      "n_detected_known": 27,
+      "onset_acc": 0.2962962962962963,
+      "peak_acc": 0.37037037037037035,
+      "upstream_acc": 0.2962962962962963,
+      "any_hit": 1.0,
+      "stage_precision": 0.2691358024691358,
+      "mean_alarmed_stages": 4.888888888888889,
+      "onset_acc_all": 0.24242424242424243,
+      "events": [
+        {
+          "start": 175,
+          "end": 269,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2
+          ],
+          "detected": true,
+          "onset": 2,
+          "peak": 1,
+          "upstream": 2
+        },
+        {
+          "start": 307,
+          "end": 351,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 1,
+          "upstream": 6
+        },
+        {
+          "start": 492,
+          "end": 530,
+          "true": [
+            1
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 646,
+          "end": 685,
+          "true": [],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 725,
+          "end": 745,
+          "true": [
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 770,
+          "end": 813,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 1141,
+          "end": 1237,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 3,
+          "peak": 5,
+          "upstream": 3
+        },
+        {
+          "start": 1538,
+          "end": 1610,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 2,
+          "peak": 5,
+          "upstream": 2
+        },
+        {
+          "start": 7380,
+          "end": 7452,
+          "true": [],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 9068,
+          "end": 9092,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 9214,
+          "end": 9257,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 9344,
+          "end": 9372,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 2,
+          "peak": 5,
+          "upstream": 2
+        },
+        {
+          "start": 10309,
+          "end": 10381,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 11584,
+          "end": 11610,
+          "true": [
+            5
+          ],
+          "alarmed": [
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 3,
+          "peak": 5,
+          "upstream": 3
+        },
+        {
+          "start": 11614,
+          "end": 11654,
+          "true": [
+            5
+          ],
+          "alarmed": [
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 11700,
+          "end": 11772,
+          "true": [
+            1
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 13292,
+          "end": 13338,
+          "true": [
+            4,
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 14295,
+          "end": 14365,
+          "true": [
+            3,
+            6
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 17227,
+          "end": 17259,
+          "true": [
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 17291,
+          "end": 17352,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 19830,
+          "end": 19974,
+          "true": [
+            1,
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 4,
+          "upstream": 6
+        },
+        {
+          "start": 22783,
+          "end": 26373,
+          "true": [
+            3,
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 5,
+          "upstream": 6
+        },
+        {
+          "start": 27912,
+          "end": 27924,
+          "true": [
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 28006,
+          "end": 28123,
+          "true": [
+            1,
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 30265,
+          "end": 30302,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 34768,
+          "end": 34828,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 36119,
+          "end": 36164,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 37148,
+          "end": 37158,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 37185,
+          "end": 37234,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 38968,
+          "end": 39022,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 43654,
+          "end": 43701,
+          "true": [
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 43742,
+          "end": 43770,
+          "true": [
+            4,
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 43815,
+          "end": 43855,
+          "true": [
+            4,
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 43862,
+          "end": 43892,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 5,
+          "upstream": 6
+        },
+        {
+          "start": 44350,
+          "end": 44519,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 4,
+          "upstream": 6
+        }
+      ]
+    },
+    "stage_q999_persist": {
+      "n_events": 35,
+      "n_known": 33,
+      "n_detected_known": 26,
+      "onset_acc": 0.34615384615384615,
+      "peak_acc": 0.34615384615384615,
+      "upstream_acc": 0.3076923076923077,
+      "any_hit": 1.0,
+      "stage_precision": 0.28846153846153844,
+      "mean_alarmed_stages": 4.884615384615385,
+      "onset_acc_all": 0.2727272727272727,
+      "events": [
+        {
+          "start": 175,
+          "end": 269,
+          "true": [
+            1
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 307,
+          "end": 351,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1
+          ],
+          "detected": true,
+          "onset": 1,
+          "peak": 1,
+          "upstream": 1
+        },
+        {
+          "start": 492,
+          "end": 530,
+          "true": [
+            1
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 646,
+          "end": 685,
+          "true": [],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 725,
+          "end": 745,
+          "true": [
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 2,
+          "peak": 5,
+          "upstream": 1
+        },
+        {
+          "start": 770,
+          "end": 813,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 1141,
+          "end": 1237,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 5,
+          "upstream": 4
+        },
+        {
+          "start": 1538,
+          "end": 1610,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 3,
+          "peak": 5,
+          "upstream": 1
+        },
+        {
+          "start": 7380,
+          "end": 7452,
+          "true": [],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 9068,
+          "end": 9092,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 9214,
+          "end": 9257,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 9344,
+          "end": 9372,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 5,
+          "upstream": 4
+        },
+        {
+          "start": 10309,
+          "end": 10381,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 11584,
+          "end": 11610,
+          "true": [
+            5
+          ],
+          "alarmed": [
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 11614,
+          "end": 11654,
+          "true": [
+            5
+          ],
+          "alarmed": [
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 11700,
+          "end": 11772,
+          "true": [
+            1
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 13292,
+          "end": 13338,
+          "true": [
+            4,
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 5,
+          "upstream": 6
+        },
+        {
+          "start": 14295,
+          "end": 14365,
+          "true": [
+            3,
+            6
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 17227,
+          "end": 17259,
+          "true": [
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 17291,
+          "end": 17352,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 19830,
+          "end": 19974,
+          "true": [
+            1,
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 22783,
+          "end": 26373,
+          "true": [
+            3,
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 5,
+          "upstream": 6
+        },
+        {
+          "start": 27912,
+          "end": 27924,
+          "true": [
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 28006,
+          "end": 28123,
+          "true": [
+            1,
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 30265,
+          "end": 30302,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 34768,
+          "end": 34828,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 36119,
+          "end": 36164,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 37148,
+          "end": 37158,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 37185,
+          "end": 37234,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 38968,
+          "end": 39022,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 43654,
+          "end": 43701,
+          "true": [
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 43742,
+          "end": 43770,
+          "true": [
+            4,
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 43815,
+          "end": 43855,
+          "true": [
+            4,
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 43862,
+          "end": 43892,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 5,
+          "upstream": 6
+        },
+        {
+          "start": 44350,
+          "end": 44519,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 4,
+          "upstream": 6
+        }
+      ]
+    },
+    "stage_fw": {
+      "n_events": 35,
+      "n_known": 33,
+      "n_detected_known": 27,
+      "onset_acc": 0.25925925925925924,
+      "peak_acc": 0.3333333333333333,
+      "upstream_acc": 0.25925925925925924,
+      "any_hit": 1.0,
+      "stage_precision": 0.28765432098765437,
+      "mean_alarmed_stages": 4.851851851851852,
+      "onset_acc_all": 0.21212121212121213,
+      "events": [
+        {
+          "start": 175,
+          "end": 269,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2
+          ],
+          "detected": true,
+          "onset": 2,
+          "peak": 2,
+          "upstream": 2
+        },
+        {
+          "start": 307,
+          "end": 351,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 1,
+          "upstream": 6
+        },
+        {
+          "start": 492,
+          "end": 530,
+          "true": [
+            1
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 646,
+          "end": 685,
+          "true": [],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 725,
+          "end": 745,
+          "true": [
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 770,
+          "end": 813,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 1141,
+          "end": 1237,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 5,
+          "upstream": 4
+        },
+        {
+          "start": 1538,
+          "end": 1610,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 2,
+          "peak": 5,
+          "upstream": 2
+        },
+        {
+          "start": 7380,
+          "end": 7452,
+          "true": [],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 9068,
+          "end": 9092,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 9214,
+          "end": 9257,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 9344,
+          "end": 9372,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 5,
+          "upstream": 1
+        },
+        {
+          "start": 10309,
+          "end": 10381,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 11584,
+          "end": 11610,
+          "true": [
+            5
+          ],
+          "alarmed": [
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 3,
+          "peak": 5,
+          "upstream": 3
+        },
+        {
+          "start": 11614,
+          "end": 11654,
+          "true": [
+            5
+          ],
+          "alarmed": [
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 11700,
+          "end": 11772,
+          "true": [
+            1
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 13292,
+          "end": 13338,
+          "true": [
+            4,
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 14295,
+          "end": 14365,
+          "true": [
+            3,
+            6
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 17227,
+          "end": 17259,
+          "true": [
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 17291,
+          "end": 17352,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 19830,
+          "end": 19974,
+          "true": [
+            1,
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 4,
+          "upstream": 6
+        },
+        {
+          "start": 22783,
+          "end": 26373,
+          "true": [
+            3,
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 5,
+          "upstream": 6
+        },
+        {
+          "start": 27912,
+          "end": 27924,
+          "true": [
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 28006,
+          "end": 28123,
+          "true": [
+            1,
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 30265,
+          "end": 30302,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 34768,
+          "end": 34828,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 36119,
+          "end": 36164,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 37148,
+          "end": 37158,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 37185,
+          "end": 37234,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 38968,
+          "end": 39022,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 43654,
+          "end": 43701,
+          "true": [
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 43742,
+          "end": 43770,
+          "true": [
+            4,
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 43815,
+          "end": 43855,
+          "true": [
+            4,
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 43862,
+          "end": 43892,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 5,
+          "upstream": 6
+        },
+        {
+          "start": 44350,
+          "end": 44519,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 4,
+          "upstream": 6
+        }
+      ]
+    },
+    "stage_fw_persist": {
+      "n_events": 35,
+      "n_known": 33,
+      "n_detected_known": 26,
+      "onset_acc": 0.34615384615384615,
+      "peak_acc": 0.34615384615384615,
+      "upstream_acc": 0.3076923076923077,
+      "any_hit": 1.0,
+      "stage_precision": 0.32692307692307687,
+      "mean_alarmed_stages": 4.8076923076923075,
+      "onset_acc_all": 0.2727272727272727,
+      "events": [
+        {
+          "start": 175,
+          "end": 269,
+          "true": [
+            1
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 307,
+          "end": 351,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1
+          ],
+          "detected": true,
+          "onset": 1,
+          "peak": 1,
+          "upstream": 1
+        },
+        {
+          "start": 492,
+          "end": 530,
+          "true": [
+            1
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 646,
+          "end": 685,
+          "true": [],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 725,
+          "end": 745,
+          "true": [
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 2,
+          "peak": 5,
+          "upstream": 1
+        },
+        {
+          "start": 770,
+          "end": 813,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 1141,
+          "end": 1237,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 5,
+          "upstream": 4
+        },
+        {
+          "start": 1538,
+          "end": 1610,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 3,
+          "peak": 5,
+          "upstream": 1
+        },
+        {
+          "start": 7380,
+          "end": 7452,
+          "true": [],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 9068,
+          "end": 9092,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 9214,
+          "end": 9257,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 9344,
+          "end": 9372,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 5,
+          "upstream": 1
+        },
+        {
+          "start": 10309,
+          "end": 10381,
+          "true": [
+            3
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 11584,
+          "end": 11610,
+          "true": [
+            5
+          ],
+          "alarmed": [
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 11614,
+          "end": 11654,
+          "true": [
+            5
+          ],
+          "alarmed": [
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 11700,
+          "end": 11772,
+          "true": [
+            1
+          ],
+          "alarmed": [],
+          "detected": false,
+          "onset": null,
+          "peak": null,
+          "upstream": null
+        },
+        {
+          "start": 13292,
+          "end": 13338,
+          "true": [
+            4,
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 5,
+          "upstream": 6
+        },
+        {
+          "start": 14295,
+          "end": 14365,
+          "true": [
+            3,
+            6
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 17227,
+          "end": 17259,
+          "true": [
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 17291,
+          "end": 17352,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 19830,
+          "end": 19974,
+          "true": [
+            1,
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 22783,
+          "end": 26373,
+          "true": [
+            3,
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 5,
+          "upstream": 6
+        },
+        {
+          "start": 27912,
+          "end": 27924,
+          "true": [
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 28006,
+          "end": 28123,
+          "true": [
+            1,
+            2
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 30265,
+          "end": 30302,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 34768,
+          "end": 34828,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 36119,
+          "end": 36164,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 37148,
+          "end": 37158,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 37185,
+          "end": 37234,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 38968,
+          "end": 39022,
+          "true": [
+            1
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 43654,
+          "end": 43701,
+          "true": [
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 43742,
+          "end": 43770,
+          "true": [
+            4,
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 4,
+          "peak": 4,
+          "upstream": 4
+        },
+        {
+          "start": 43815,
+          "end": 43855,
+          "true": [
+            4,
+            5
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "detected": true,
+          "onset": 5,
+          "peak": 5,
+          "upstream": 5
+        },
+        {
+          "start": 43862,
+          "end": 43892,
+          "true": [
+            4
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 5,
+          "upstream": 6
+        },
+        {
+          "start": 44350,
+          "end": 44519,
+          "true": [
+            3
+          ],
+          "alarmed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "detected": true,
+          "onset": 6,
+          "peak": 4,
+          "upstream": 6
+        }
+      ]
+    }
+  }
+}

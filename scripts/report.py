@@ -7,7 +7,10 @@ from pathlib import Path
 import numpy as np
 
 RESULTS = Path("results")
-BLOCKS = ["best_f1", "val_max", "val_q999", "val_q999_persist", "stage_q999", "stage_q999_persist"]
+BLOCKS = ["best_f1", "val_max", "val_q999", "val_q999_persist", "stage_q999", "stage_q999_persist",
+          "stage_fw", "stage_fw_persist"]
+LOC_BLOCKS = ["stage_q999", "stage_q999_persist", "stage_fw", "stage_fw_persist"]
+LOC_COLS = ["onset_acc", "peak_acc", "upstream_acc", "any_hit", "stage_precision", "mean_alarmed_stages", "onset_acc_all"]
 COLS = ["precision", "recall", "f1", "pa_f1", "event_recall", "event_precision", "composite_f1",
         "ttd_median_s", "n_alarm_segments"]
 NAME = re.compile(r"(?P<ds>swat|wadi)_(?P<run>.+)_s(?P<seed>\d+)$")
@@ -46,6 +49,23 @@ def main() -> None:
                     continue
                 cells = [fmt([r["metrics"][b][c] for r in rs]) for c in COLS]
                 lines.append(f"| {key[1]} | {b} | {len(rs)} | " + " | ".join(cells) + f" | {auc} |")
+        loc_keys = [k for k in keys if runs[k][0].get("stage_localisation")]
+        if loc_keys:
+            lines += ["", f"### {ds.upper()}: which stage does the alarm name? (vs. root-cause labels)", "",
+                      "Detected events with a known attacked stage only, except `onset_acc_all`, where a "
+                      "missed event counts as wrong. `onset`: first stage whose alarm starts during the "
+                      "attack; `peak`: loudest alarmed stage; `upstream`: most upstream stage among those starting within 30 s of the first; `any_hit`: a true stage is among those alarmed.", "",
+                      "| model | stage rule | seeds | detected/known | " + " | ".join(LOC_COLS) + " |",
+                      "|" + "---|" * (len(LOC_COLS) + 4)]
+            for key in loc_keys:
+                rs = [r for r in runs[key] if r.get("stage_localisation")]
+                for b in LOC_BLOCKS:
+                    locs = [r["stage_localisation"][b] for r in rs if b in r["stage_localisation"]]
+                    if not locs:
+                        continue
+                    det = f"{np.mean([l['n_detected_known'] for l in locs]):.1f} / {locs[0]['n_known']}"
+                    cells = [fmt([l[c] for l in locs]) for c in LOC_COLS]
+                    lines.append(f"| {key[1]} | {b} | {len(locs)} | {det} | " + " | ".join(cells) + " |")
         pub = [(mdl, p[ds]) for mdl, p in published.items() if p.get(ds, {}).get("f1") is not None]
         if pub:
             lines += ["", "Published: " + "; ".join(f"{m} F1={p['f1']} ({p['protocol']})" for m, p in pub)]

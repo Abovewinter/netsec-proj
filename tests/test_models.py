@@ -73,3 +73,32 @@ def test_gdn_graph_topk(data):
     assert adj.shape == (4, 4)
     assert (adj.sum(axis=1) == 2).all()
     assert not adj.diagonal().any()
+
+
+def test_gdn_rolling_norm_absorbs_drift_but_keeps_spike(data):
+    """A slow drift on one sensor stays flagged with fixed validation statistics
+    but fades under rolling normalisation; a sharp spike is still the top score."""
+    train, val, _ = data
+    test = make_sine(T=1500, seed=2)
+    test[:, 1] += np.linspace(0, 0.3, len(test)).astype(np.float32)   # slow drift
+    test[1400, 2] += 5                                                 # attack
+    det = GDNDetector(window=5, embed_dim=16, topk=2, epochs=5, batch=32).fit(train, val)
+    static = det.sensor_scores(test)
+    det.norm_stats, det.norm_window = "rolling", 150
+    rolling = det.sensor_scores(test)
+    late = slice(1100, 1390)
+    assert np.median(rolling[late, 1]) < 0.5 * np.median(static[late, 1])
+    assert int(rolling[1400].argmax()) == 2
+    assert int(np.argmax(det.score(test)[1000:])) + 1000 in range(1400, 1409)
+
+
+def test_gdn_rolling_is_causal(data):
+    """Changing the future must not change past scores."""
+    train, val, test = data
+    det = GDNDetector(window=5, embed_dim=16, topk=2, epochs=2, norm_stats="rolling",
+                      norm_window=100).fit(train, val)
+    a = det.sensor_scores(test)
+    future = test.copy()
+    future[450:] += 3
+    b = det.sensor_scores(future)
+    np.testing.assert_allclose(a[:450], b[:450], rtol=1e-5, atol=1e-6)

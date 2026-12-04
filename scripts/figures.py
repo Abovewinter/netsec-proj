@@ -89,25 +89,50 @@ def protocol_bars(dataset: str) -> Path | None:
 
 
 def stage_heatmap(run: str) -> Path | None:
+    """Stage alarms (family-wise thresholds, 3-of-5 persistence per stage).
+
+    Where root-cause labels exist (SWaT), each attack is outlined in orange on
+    the row of the stage that was really attacked, so a correct localisation
+    shows as blue inside an orange box.
+    """
     d = np.load(RESULTS / f"{run}_scores.npz")
     if "sensor_scores" not in d:
         return None
     from matplotlib.colors import ListedColormap
-    from swatad.alarms import stage_alarms, stage_thresholds
+    from matplotlib.patches import Rectangle
+    from swatad.alarms import k_of_n, stage_alarms, stage_thresholds_fw
+    meta = json.loads((RESULTS / f"{run}.json").read_text())
     cols = d["columns"].tolist()
-    th = stage_thresholds(d["val_sensor_scores"], cols)
+    th = stage_thresholds_fw(d["val_sensor_scores"], cols)
     alarms, stages = stage_alarms(d["sensor_scores"], cols, th)
+    alarms = np.stack([k_of_n(a, 3, 5) for a in alarms.T], axis=1)
     hours = np.arange(len(alarms)) * 10 / 3600
-    fig, (ax0, ax1) = plt.subplots(2, 1, figsize=(11, 3.4), sharex=True, height_ratios=[1, 4])
+    fig, (ax0, ax1) = plt.subplots(2, 1, figsize=(11, 3.6), sharex=True, height_ratios=[1, 4])
     ax0.fill_between(hours, d["labels"], step="mid", color=INK_2, lw=0)
     ax0.set_yticks([])
     ax0.set_ylabel("attack", rotation=0, ha="right", va="center")
     ax1.imshow(alarms.T, aspect="auto", interpolation="nearest", cmap=ListedColormap([SURFACE, SEQ[5]]),
                extent=[hours[0], hours[-1], len(stages) - 0.5, -0.5])
+    loc = (meta.get("stage_localisation") or {}).get("stage_fw_persist")
+    if loc:
+        for ev in loc["events"]:
+            for st in ev["true"]:
+                if st in stages:
+                    i = stages.index(st)
+                    x0, x1 = hours[ev["start"]], hours[min(ev["end"], len(hours) - 1)]
+                    # keep 1-2 minute attacks visible on a 5-day axis
+                    ax1.add_patch(Rectangle((x0, i - 0.5), max(x1 - x0, 0.004 * hours[-1]), 1,
+                                            fill=False, ec=SERIES[1], lw=1.2))
+        ax0.plot([], [], color=SERIES[1], lw=1.2, label="truly attacked stage (box below)")
+        ax0.legend(loc="center right", fontsize=8, bbox_to_anchor=(1.0, 0.5))
+        title_extra = (f" | right stage named first in {loc['onset_acc']:.0%} of "
+                       f"{loc['n_detected_known']} detected attacks")
+    else:
+        title_extra = ""
     ax1.set_yticks(range(len(stages)), [f"stage {s}" for s in stages])
     ax1.grid(False)
     ax1.set_xlabel("hours into attack set")
-    ax0.set_title(f"{run}: which plant stage raised the alarm", loc="left", fontsize=11)
+    ax0.set_title(f"{run}: which plant stage raised the alarm{title_extra}", loc="left", fontsize=11)
     out = RESULTS / f"fig_stages_{run}.png"
     fig.tight_layout()
     fig.savefig(out, dpi=150)

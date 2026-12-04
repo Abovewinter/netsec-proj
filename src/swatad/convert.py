@@ -54,9 +54,19 @@ def convert_wadi(raw_dir: Path, out_dir: Path) -> None:
 
 
 def main() -> None:
+    """Convert every dataset whose raw files are present; skip the others."""
     OUT.mkdir(parents=True, exist_ok=True)
-    convert_swat(RAW / "swat", OUT)
-    convert_wadi(RAW / "wadi" / "WADI.A2_19 Nov 2019", OUT)
+    swat, wadi = RAW / "swat", RAW / "wadi" / "WADI.A2_19 Nov 2019"
+    if (swat / "SWaT_Dataset_Attack_v0.xlsx").exists():
+        print("converting SWaT (reading xlsx takes a few minutes)...")
+        convert_swat(swat, OUT)
+    else:
+        print(f"SWaT raw files not found in {swat}, skipping")
+    if (wadi / "WADI_attackdataLABLE.csv").exists():
+        print("converting WADI...")
+        convert_wadi(wadi, OUT)
+    else:
+        print(f"WADI raw files not found in {wadi}, skipping")
     for f in sorted(OUT.glob("*.parquet")):
         df = pd.read_parquet(f)
         print(f"{f.name}: rows={len(df)} signals={df.shape[1] - 1} attack_frac={df['label'].mean():.4f}")
