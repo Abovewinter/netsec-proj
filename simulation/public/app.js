@@ -23,10 +23,13 @@ function log(kind,text,context={}){
  updateLogFade();
 }
 function attack(stage,component){return controller.toggle({componentId:component.userData.id,stage,name:`${stage} / ${component.userData.id}`,component});}
+const status=await fetch('/api/status').then(r=>r.json()).catch(()=>({detector:'dummy'}));
+const intro=status.detector==='gdn'?'GDN detector · replayed SWaT attacks, simulated repairs':'Dummy detector · simulated attacks and repairs';
 try{
  plant=mountPlant(document.querySelector('canvas'),attack);
  controller=new AttackController({
   retryMisses:true,
+  intro,
   repairDelay:3500,
   onStart:target=>plant.select(target.stage,target.component),
   onState:(id,state)=>plant.setState(id,state),

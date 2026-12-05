@@ -49,9 +49,9 @@ def load_raw_test_labels(dataset: str, processed: Path = Path("data/processed"))
     return pd.read_parquet(processed / f"{dataset}_test.parquet", columns=["label"])["label"].to_numpy()
 
 
-def event_true_stages(ds_labels: np.ndarray, raw_labels: np.ndarray, factor: int = 10,
-                      causes: list[list[str]] = SWAT_ROOT_CAUSES) -> list[list[int]] | None:
-    """True attacked stages for each downsampled attack event ([] = unknown).
+def event_root_causes(ds_labels: np.ndarray, raw_labels: np.ndarray, factor: int = 10,
+                      causes: list[list[str]] = SWAT_ROOT_CAUSES) -> list[list[str]] | None:
+    """Attacked tags for each downsampled attack event ([] = unknown).
 
     Returns None when the raw labels do not have one segment per root-cause
     entry, i.e. the mapping cannot be trusted (wrong file or dataset).
@@ -62,9 +62,15 @@ def event_true_stages(ds_labels: np.ndarray, raw_labels: np.ndarray, factor: int
     out = []
     for s, e in segments(ds_labels):
         lo, hi = s * factor, e * factor
-        st = {stage_of(c) for (rs, re_), cs in zip(raw_events, causes) if rs < hi and re_ > lo for c in cs}
-        out.append(sorted(st))
+        out.append(sorted({c for (rs, re_), cs in zip(raw_events, causes) if rs < hi and re_ > lo for c in cs}))
     return out
+
+
+def event_true_stages(ds_labels: np.ndarray, raw_labels: np.ndarray, factor: int = 10,
+                      causes: list[list[str]] = SWAT_ROOT_CAUSES) -> list[list[int]] | None:
+    """True attacked stages for each downsampled attack event ([] = unknown)."""
+    tags = event_root_causes(ds_labels, raw_labels, factor, causes)
+    return None if tags is None else [sorted({stage_of(c) for c in ts}) for ts in tags]
 
 
 def localise_events(ratio: np.ndarray, alarms: np.ndarray, stages: list[int], labels: np.ndarray,

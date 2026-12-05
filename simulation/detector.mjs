@@ -34,3 +34,19 @@ export function createDetection(input,random=secureRandom,outcomes=new Map(),{fa
  predictedStages.sort((a,b)=>a-b);
  return {id:randomUUID(),simulated:true,detector:'dummy',targetResults,attackedStages,predictedStages,stageIds,stageAlarms:stageIds.map(s=>predictedStages.includes(s)),targets,plantTargets,correct:plantTargets.every(t=>outcomes.get(t.attackId)?.detected)&&predictedStages.every(s=>attackedStages.includes(s)),stageCorrect:attackedStages.length===predictedStages.length&&attackedStages.every(s=>predictedStages.includes(s)),delayMs:2000+Math.floor(random()*1000),scores:null};
 }
+export class DetectorError extends Error{}
+// Trained GDN served by `python -m swatad.serve`. Same result shape as the dummy.
+export async function createModelDetection(input,url,{fetchImpl=fetch,random=secureRandom}={}){
+ const targets=validateInput(input),plantTargets=input.plantTargets===undefined?targets:validateInput({targets:input.plantTargets});
+ if(targets.some(t=>!plantTargets.some(p=>p.attackId===t.attackId&&p.componentId===t.componentId)))throw new RangeError('Batch target missing from plant context');
+ const wire=list=>list.map(({componentId,attackId,stage})=>({componentId,attackId,stage:Number(stage.slice(1))}));
+ let model;
+ try{const response=await fetchImpl(new URL('/detect',url),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({targets:wire(targets),plantTargets:wire(plantTargets),recheck:input.recheck===true})});
+  if(!response.ok)throw Error(`status ${response.status}`);model=await response.json();
+  if(!Array.isArray(model?.targetResults)||!Array.isArray(model.predictedStages))throw Error('bad response');
+ }catch(error){throw new DetectorError(`Detector unavailable: ${error.message}`);}
+ const byId=new Map(model.targetResults.map(r=>[r.attackId,r]));
+ const targetResults=targets.map(t=>{const r=byId.get(t.attackId);if(!r||typeof r.detected!=='boolean')throw new DetectorError('Detector omitted a target');return {...t,detected:r.detected,replay:{event:r.event,rootCauses:r.rootCauses,replayed:r.replayed,eventSteps:r.eventSteps}};});
+ const stageIds=[1,2,3,4,5,6],attackedStages=[...new Set(plantTargets.map(t=>Number(t.stage.slice(1))))].sort(),predictedStages=model.predictedStages.filter(s=>stageIds.includes(s));
+ return {id:randomUUID(),simulated:false,detector:model.detector,targetResults,attackedStages,predictedStages,stageIds,stageAlarms:stageIds.map(s=>predictedStages.includes(s)),targets,plantTargets,correct:targetResults.every(t=>t.detected)&&predictedStages.every(s=>attackedStages.includes(s)),stageCorrect:attackedStages.length===predictedStages.length&&attackedStages.every(s=>predictedStages.includes(s)),delayMs:2000+Math.floor(random()*1000),scores:null};
+}

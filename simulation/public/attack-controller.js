@@ -1,7 +1,7 @@
 // Each request owns an immutable batch. New clicks cannot cancel older batches.
 export class AttackController {
- constructor({detect,onStart=()=>'',onState=()=>{},onEvent=()=>{},onSuspicion=()=>{},onMonitoring=()=>{},idFactory=()=>crypto.randomUUID(),schedule=(fn,delay)=>setTimeout(fn,delay),cancel=handle=>clearTimeout(handle),retryMisses=false,retryDelay=3000,repairDelay=3500,timeout=10000}){
-  Object.assign(this,{detect,onStart,onState,onEvent,onSuspicion,onMonitoring,idFactory,schedule,cancel,retryMisses,retryDelay,repairDelay,timeout});
+ constructor({detect,onStart=()=>'',onState=()=>{},onEvent=()=>{},onSuspicion=()=>{},onMonitoring=()=>{},idFactory=()=>crypto.randomUUID(),schedule=(fn,delay)=>setTimeout(fn,delay),cancel=handle=>clearTimeout(handle),retryMisses=false,retryDelay=3000,repairDelay=3500,timeout=10000,intro='Dummy detector · simulated attacks and repairs'}){
+  Object.assign(this,{intro,detect,onStart,onState,onEvent,onSuspicion,onMonitoring,idFactory,schedule,cancel,retryMisses,retryDelay,repairDelay,timeout});
   this.active=new Map();this.repairTimers=new Map();this.verifications=new Map();
   this.batches=new Set();this.inFlight=new Map();this.retryTimers=new Map();
   this.stageVersions=new Map();this.revision=0;this.running=false;this.disposed=false;
@@ -9,7 +9,7 @@ export class AttackController {
  changed(stage){this.revision++;this.stageVersions.set(stage,(this.stageVersions.get(stage)??0)+1);}
  start(){
   if(this.running||this.disposed)return;
-  this.running=true;this.onEvent('demo','Dummy detector · simulated attacks and repairs');
+  this.running=true;this.onEvent('demo',this.intro);
   return this.monitor(false,[],true);
  }
  toggle(target){

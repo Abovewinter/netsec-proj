@@ -171,7 +171,24 @@ Open **http://localhost:3000** in a browser.
 - Stop the server with `Ctrl+C`.
 - `npm test` runs the demo's 33 tests.
 
-> The demo's detector is a **dummy**: it "detects" each attack with probability 0.8 and does not run the trained model. Say so if you show it, or see the next steps below.
+> By default the demo's detector is a **dummy**: it "detects" each attack with probability 0.8. To use the trained GDN instead, see 9b.
+
+### 9b. Run the demo with the trained model
+
+Needs `data\processed\` (step 6) and `models\swat_gdn_s0.pkl` (step 7b). In one terminal, from the project root:
+
+```powershell
+python -m swatad.serve           # scores the test set once (~1 min), then: GDN detector: http://127.0.0.1:8000
+```
+
+In a second terminal:
+
+```powershell
+cd simulation
+$env:DETECTOR_URL="http://127.0.0.1:8000"; npm start     # macOS/Linux: DETECTOR_URL=http://127.0.0.1:8000 npm start
+```
+
+The first log row now reads *GDN detector · replayed SWaT attacks*. The demo has no live sensors, so each click is matched to a real recorded SWaT attack on the same equipment, and each check feeds the next 3 minutes of that attack through the model. An attack is detected when its stage alarms (family-wise thresholds, 3-of-5 persistence, rolling normalisation). Idle checks replay normal test data, so any false alarm is the model's own. Equipment with no recorded attack (e.g. PLCs, T603) borrows an attack from the same stage. Repairs are still simulated.
 
 ## 10. Troubleshooting
 

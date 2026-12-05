@@ -36,6 +36,17 @@ The log keeps the full session history, newest first. It spans the page width wi
 
 Reduced motion stops flow bands, flow rotors, pump rotors, gauge motion, valve motion, and steam. State indications remain readable. Animation pauses offscreen and when the page is hidden.
 
+## Trained model
+
+Set `DETECTOR_URL` to use the trained GDN instead of the dummy:
+
+```sh
+python -m swatad.serve                                  # project root; needs data/processed and models/swat_gdn_s0.pkl
+DETECTOR_URL=http://127.0.0.1:8000 npm start            # in simulation/
+```
+
+`swatad.serve` replays recorded SWaT attacks: each new attack ID is matched to a test-set attack whose root cause is on that component (or, failing that, its stage). Each check scores the next 18 steps (3 minutes) of it. `detected` means the component's stage alarmed. Rechecks advance the replay until the attack ends. Plant-wide checks also replay normal test data. The response keeps the dummy's shape, with `detector: "gdn"`, `simulated: false`, and a `replay` object on each target result. If the service is down, `/api/attacks` returns 502 and the UI shows a failed check. `GET /api/status` reports the active detector.
+
 ## Data boundary
 
 The format was checked against `src/swatad/convert.py`, `data.py`, `models/base.py`, `models/baselines.py`, `models/gdn.py`, `alarms.py`, and `run.py` in this checkout. Local raw data, processed Parquet, and trained model artifacts are absent.
