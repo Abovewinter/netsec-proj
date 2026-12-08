@@ -50,3 +50,35 @@ def test_stage_ratio():
     ratio, stages = stage_ratio(scores, COLS, {1: 2.0, 3: 2.0, 6: 1.0})
     assert stages == [1, 3, 6]
     np.testing.assert_allclose(ratio[0], [2.0, 1.0, 0.5])   # stage 1 = max(FIT101, LIT101) = 4
+
+
+def test_envelope_only_physical_sensors_and_val_calibrated():
+    from swatad.alarms import envelope_alarms, envelope_tolerance, physical_mask
+    cols = ["LIT101", "AIT201", "P101", "PIT502"]
+    assert physical_mask(cols).tolist() == [True, False, False, True]
+    val = np.full((100, 4), 0.5)
+    val[10, 3] = 1.09                        # PIT502 already strays 9% on normal data
+    tol = envelope_tolerance(val, cols)
+    assert tol[0] == 0.05 and np.isinf(tol[1]) and np.isinf(tol[2])
+    assert abs(tol[3] - 0.11) < 1e-9         # its excursion + 2% margin
+    assert not envelope_alarms(val, tol).any()   # quiet on validation by construction
+    x = np.array([[0.5, 9.0, 9.0, 0.5],      # analyser and pump far out: ignored
+                  [1.06, 0.5, 0.5, 1.10],    # level out (> 1.05); PIT502 inside its 1.11
+                  [-0.2, 0.5, 0.5, 0.5]])
+    np.testing.assert_array_equal(envelope_alarms(x, tol).any(axis=1), [False, True, True])
+
+
+def test_slow_ramp_beats_rolling_baseline_but_not_envelope():
+    """The boiling frog in miniature: a ramp slow enough to be absorbed by a moving
+    median is still caught once it leaves the fixed envelope."""
+    from swatad.alarms import envelope_alarms, envelope_tolerance
+    T = 2000
+    x = np.full(T, 0.5) + 0.01 * np.sin(np.arange(T))
+    x[500:] += np.linspace(0, 1.0, T - 500)          # slow ramp from 0.5 to 1.5
+    win = 300
+    med = np.array([np.median(x[max(0, t - win):t]) if t else x[0] for t in range(T)])
+    fast = np.abs(x - med) > 0.5                       # moving baseline never sees a big jump
+    tol = envelope_tolerance(np.full((50, 1), 0.5), ["LIT101"])
+    slow = envelope_alarms(x[:, None], tol)[:, 0]
+    assert not fast.any()
+    assert slow.any() and np.argmax(slow) > 500

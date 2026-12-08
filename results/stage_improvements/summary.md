@@ -1,9 +1,11 @@
 # Results: stage detection and GDN improvements (SWaT)
 
-Re-run on 4 Dec 2026 from the raw iTrust files (SWaT_Dataset_Normal_v1 / Attack_v0): 3 GDN models (seeds 0-2), each trained once and re-scored with three error normalisations. `gdn` = fixed validation statistics, `gdn_teststats` = official code (not deployable), `gdn_rolling` = ours.
+Re-run on 4 Dec 2026 from the raw iTrust files (SWaT_Dataset_Normal_v1 / Attack_v0): 3 GDN models (seeds 0-2), each trained once and re-scored with three error normalisations. Updated 7 Dec 2026: adds the two-timescale alarm (`envelope_persist`, `two_scale*`, `stage_fw_two_scale*`) and the boiling-frog experiment. `gdn` = fixed validation statistics, `gdn_teststats` = official code (not deployable), `gdn_rolling` = ours.
 Environment: Python 3.13, recent torch/scikit-learn (not the pinned versions), so the `gdn` baseline differs slightly from `../summary.md` (val_q999 F1 0.28 here vs 0.37 there). Compare rows within this file.
 
 Ground truth for stage localisation: root-cause labels of Garg et al. (IEEE TNNLS 2021); 33 of 35 attacks have a known stage. Chance level: 0.20 (random stage); always guessing stage 3: 0.33.
+
+Mean ± std over seeds. TTD in seconds. `best_f1` uses labels to pick the threshold (oracle, paper protocol); all other rows are deployable (threshold from validation data only).
 
 Mean ± std over seeds. TTD in seconds. `best_f1` uses labels to pick the threshold (oracle, paper protocol); all other rows are deployable (threshold from validation data only).
 
@@ -19,6 +21,11 @@ Mean ± std over seeds. TTD in seconds. `best_f1` uses labels to pick the thresh
 | gdn | stage_q999_persist | 3 | 0.145 ± 0.001 | 0.908 ± 0.011 | 0.250 ± 0.002 | 0.254 ± 0.003 | 0.790 ± 0.049 | 0.348 ± 0.125 | 0.245 ± 0.003 | 0.000 ± 0.000 | 40.333 ± 16.357 | 0.821 ± 0.018 |
 | gdn | stage_fw | 3 | 0.146 ± 0.001 | 0.899 ± 0.001 | 0.251 ± 0.001 | 0.260 ± 0.005 | 0.810 ± 0.054 | 0.192 ± 0.038 | 0.247 ± 0.002 | 0.000 ± 0.000 | 97.333 ± 54.064 | 0.821 ± 0.018 |
 | gdn | stage_fw_persist | 3 | 0.146 ± 0.001 | 0.898 ± 0.001 | 0.251 ± 0.001 | 0.255 ± 0.001 | 0.762 ± 0.013 | 0.451 ± 0.146 | 0.245 ± 0.001 | 0.000 ± 0.000 | 26.667 ± 14.055 | 0.821 ± 0.018 |
+| gdn | envelope_persist | 3 | 0.534 ± 0.000 | 0.829 ± 0.000 | 0.650 ± 0.000 | 0.682 ± 0.000 | 0.571 ± 0.000 | 0.198 ± 0.000 | 0.552 ± 0.000 | 35.000 ± 0.000 | 101.000 ± 0.000 | 0.821 ± 0.018 |
+| gdn | two_scale | 3 | 0.166 ± 0.021 | 0.916 ± 0.019 | 0.281 ± 0.028 | 0.288 ± 0.034 | 0.829 ± 0.000 | 0.248 ± 0.121 | 0.277 ± 0.028 | 0.000 ± 0.000 | 114.667 ± 113.374 | 0.821 ± 0.018 |
+| gdn | two_scale_persist | 3 | 0.167 ± 0.021 | 0.915 ± 0.020 | 0.281 ± 0.029 | 0.285 ± 0.032 | 0.781 ± 0.027 | 0.583 ± 0.286 | 0.273 ± 0.026 | 0.000 ± 0.000 | 41.667 ± 39.853 | 0.821 ± 0.018 |
+| gdn | stage_fw_two_scale | 3 | 0.150 ± 0.000 | 0.939 ± 0.006 | 0.259 ± 0.000 | 0.262 ± 0.003 | 0.857 ± 0.040 | 0.184 ± 0.063 | 0.256 ± 0.002 | 0.000 ± 0.000 | 94.333 ± 58.163 | 0.821 ± 0.018 |
+| gdn | stage_fw_two_scale_persist | 3 | 0.150 ± 0.000 | 0.938 ± 0.006 | 0.259 ± 0.000 | 0.261 ± 0.000 | 0.838 ± 0.013 | 0.482 ± 0.171 | 0.255 ± 0.001 | 0.000 ± 0.000 | 29.000 ± 15.748 | 0.821 ± 0.018 |
 | gdn_rolling | best_f1 | 3 | 0.979 ± 0.006 | 0.661 ± 0.021 | 0.789 ± 0.013 | 0.850 ± 0.009 | 0.295 ± 0.075 | 1.000 ± 0.000 | 0.448 ± 0.085 | 25.000 ± 22.730 | 10.333 ± 2.625 | 0.881 ± 0.009 |
 | gdn_rolling | val_max | 3 | 0.569 ± 0.283 | 0.735 ± 0.035 | 0.598 ± 0.151 | 0.654 ± 0.168 | 0.505 ± 0.049 | 0.365 ± 0.134 | 0.498 ± 0.105 | 15.000 ± 12.247 | 66.333 ± 36.645 | 0.881 ± 0.009 |
 | gdn_rolling | val_q999 | 3 | 0.566 ± 0.280 | 0.736 ± 0.035 | 0.598 ± 0.150 | 0.655 ± 0.168 | 0.533 ± 0.049 | 0.272 ± 0.071 | 0.512 ± 0.112 | 18.333 ± 14.337 | 84.333 ± 32.724 | 0.881 ± 0.009 |
@@ -27,6 +34,11 @@ Mean ± std over seeds. TTD in seconds. `best_f1` uses labels to pick the thresh
 | gdn_rolling | stage_q999_persist | 3 | 0.371 ± 0.139 | 0.785 ± 0.029 | 0.486 ± 0.112 | 0.518 ± 0.119 | 0.581 ± 0.036 | 0.228 ± 0.029 | 0.434 ± 0.085 | 8.333 ± 8.498 | 95.000 ± 5.354 | 0.881 ± 0.009 |
 | gdn_rolling | stage_fw | 3 | 0.384 ± 0.155 | 0.784 ± 0.029 | 0.495 ± 0.122 | 0.537 ± 0.136 | 0.638 ± 0.027 | 0.124 ± 0.003 | 0.464 ± 0.117 | 10.000 ± 14.142 | 224.333 ± 55.554 | 0.881 ± 0.009 |
 | gdn_rolling | stage_fw_persist | 3 | 0.386 ± 0.158 | 0.781 ± 0.030 | 0.495 ± 0.123 | 0.524 ± 0.127 | 0.552 ± 0.049 | 0.207 ± 0.029 | 0.429 ± 0.080 | 8.333 ± 8.498 | 92.667 ± 5.793 | 0.881 ± 0.009 |
+| gdn_rolling | envelope_persist | 3 | 0.534 ± 0.000 | 0.829 ± 0.000 | 0.650 ± 0.000 | 0.682 ± 0.000 | 0.571 ± 0.000 | 0.198 ± 0.000 | 0.552 ± 0.000 | 35.000 ± 0.000 | 101.000 ± 0.000 | 0.881 ± 0.009 |
+| gdn_rolling | two_scale | 3 | 0.395 ± 0.097 | 0.853 ± 0.006 | 0.533 ± 0.088 | 0.568 ± 0.093 | 0.752 ± 0.027 | 0.095 ± 0.013 | 0.511 ± 0.084 | 10.000 ± 14.142 | 302.333 ± 65.219 | 0.881 ± 0.009 |
+| gdn_rolling | two_scale_persist | 3 | 0.399 ± 0.100 | 0.848 ± 0.007 | 0.535 ± 0.090 | 0.563 ± 0.093 | 0.667 ± 0.013 | 0.253 ± 0.053 | 0.491 ± 0.075 | 13.333 ± 4.714 | 92.000 ± 17.682 | 0.881 ± 0.009 |
+| gdn_rolling | stage_fw_two_scale | 3 | 0.325 ± 0.083 | 0.863 ± 0.009 | 0.466 ± 0.084 | 0.495 ± 0.093 | 0.771 ± 0.023 | 0.082 ± 0.013 | 0.452 ± 0.083 | 0.000 ± 0.000 | 411.000 ± 125.621 | 0.881 ± 0.009 |
+| gdn_rolling | stage_fw_two_scale_persist | 3 | 0.328 ± 0.086 | 0.859 ± 0.009 | 0.468 ± 0.086 | 0.493 ± 0.089 | 0.733 ± 0.036 | 0.188 ± 0.040 | 0.444 ± 0.071 | 6.667 ± 6.236 | 136.333 ± 26.158 | 0.881 ± 0.009 |
 | gdn_teststats | best_f1 | 3 | 0.967 ± 0.016 | 0.682 ± 0.028 | 0.799 ± 0.014 | 0.865 ± 0.016 | 0.352 ± 0.088 | 0.908 ± 0.098 | 0.509 ± 0.099 | 23.333 ± 6.236 | 17.000 ± 6.377 | 0.886 ± 0.005 |
 | gdn_teststats | val_max | 3 | 0.761 ± 0.259 | 0.723 ± 0.032 | 0.710 ± 0.134 | 0.772 ± 0.138 | 0.486 ± 0.084 | 0.503 ± 0.361 | 0.551 ± 0.055 | 21.667 ± 6.236 | 72.333 ± 60.080 | 0.886 ± 0.005 |
 | gdn_teststats | val_q999 | 3 | 0.754 ± 0.256 | 0.726 ± 0.033 | 0.709 ± 0.133 | 0.774 ± 0.136 | 0.524 ± 0.105 | 0.416 ± 0.331 | 0.571 ± 0.065 | 21.667 ± 6.236 | 94.000 ± 64.565 | 0.886 ± 0.005 |
@@ -35,6 +47,11 @@ Mean ± std over seeds. TTD in seconds. `best_f1` uses labels to pick the thresh
 | gdn_teststats | stage_q999_persist | 3 | 0.516 ± 0.198 | 0.755 ± 0.022 | 0.589 ± 0.119 | 0.629 ± 0.114 | 0.505 ± 0.075 | 0.410 ± 0.334 | 0.477 ± 0.040 | 11.667 ± 8.498 | 80.333 ± 44.813 | 0.886 ± 0.005 |
 | gdn_teststats | stage_fw | 3 | 0.527 ± 0.211 | 0.752 ± 0.027 | 0.594 ± 0.122 | 0.640 ± 0.125 | 0.543 ± 0.040 | 0.280 ± 0.188 | 0.507 ± 0.074 | 0.000 ± 0.000 | 140.333 ± 93.884 | 0.886 ± 0.005 |
 | gdn_teststats | stage_fw_persist | 3 | 0.526 ± 0.210 | 0.750 ± 0.028 | 0.592 ± 0.121 | 0.634 ± 0.118 | 0.495 ± 0.088 | 0.387 ± 0.301 | 0.471 ± 0.030 | 11.667 ± 8.498 | 80.000 ± 45.321 | 0.886 ± 0.005 |
+| gdn_teststats | envelope_persist | 3 | 0.534 ± 0.000 | 0.829 ± 0.000 | 0.650 ± 0.000 | 0.682 ± 0.000 | 0.571 ± 0.000 | 0.198 ± 0.000 | 0.552 ± 0.000 | 35.000 ± 0.000 | 101.000 ± 0.000 | 0.886 ± 0.005 |
+| gdn_teststats | two_scale | 3 | 0.469 ± 0.083 | 0.846 ± 0.001 | 0.599 ± 0.072 | 0.638 ± 0.073 | 0.733 ± 0.036 | 0.070 ± 0.004 | 0.565 ± 0.059 | 10.000 ± 14.142 | 396.333 ± 39.110 | 0.886 ± 0.005 |
+| gdn_teststats | two_scale_persist | 3 | 0.475 ± 0.085 | 0.841 ± 0.001 | 0.602 ± 0.073 | 0.633 ± 0.075 | 0.648 ± 0.013 | 0.182 ± 0.037 | 0.543 ± 0.058 | 16.667 ± 4.714 | 126.667 ± 29.330 | 0.886 ± 0.005 |
+| gdn_teststats | stage_fw_two_scale | 3 | 0.401 ± 0.091 | 0.847 ± 0.002 | 0.539 ± 0.080 | 0.573 ± 0.083 | 0.724 ± 0.013 | 0.069 ± 0.007 | 0.510 ± 0.070 | 10.000 ± 14.142 | 410.333 ± 65.372 | 0.886 ± 0.005 |
+| gdn_teststats | stage_fw_two_scale_persist | 3 | 0.404 ± 0.093 | 0.843 ± 0.003 | 0.540 ± 0.080 | 0.569 ± 0.083 | 0.667 ± 0.027 | 0.161 ± 0.039 | 0.495 ± 0.059 | 13.333 ± 15.456 | 148.667 ± 33.039 | 0.886 ± 0.005 |
 
 ### SWAT: which stage does the alarm name? (vs. root-cause labels)
 
@@ -46,13 +63,31 @@ Detected events with a known attacked stage only, except `onset_acc_all`, where 
 | gdn | stage_q999_persist | 3 | 27.7 / 33 | 0.302 ± 0.035 | 0.372 ± 0.022 | 0.253 ± 0.051 | 0.821 ± 0.227 | 0.273 ± 0.048 | 4.133 ± 0.795 | 0.253 ± 0.029 |
 | gdn | stage_fw | 3 | 28.3 / 33 | 0.305 ± 0.033 | 0.385 ± 0.049 | 0.305 ± 0.033 | 0.880 ± 0.144 | 0.297 ± 0.021 | 4.213 ± 0.728 | 0.263 ± 0.038 |
 | gdn | stage_fw_persist | 3 | 26.3 / 33 | 0.317 ± 0.041 | 0.393 ± 0.050 | 0.267 ± 0.058 | 0.847 ± 0.191 | 0.299 ± 0.037 | 4.109 ± 0.769 | 0.253 ± 0.029 |
+| gdn | stage_fw_two_scale | 3 | 30.0 / 33 | 0.409 ± 0.042 | 0.421 ± 0.037 | 0.399 ± 0.027 | 0.958 ± 0.059 | 0.357 ± 0.018 | 4.157 ± 0.516 | 0.374 ± 0.057 |
+| gdn | stage_fw_two_scale_persist | 3 | 29.3 / 33 | 0.431 ± 0.092 | 0.454 ± 0.056 | 0.374 ± 0.070 | 0.933 ± 0.094 | 0.382 ± 0.011 | 3.953 ± 0.606 | 0.384 ± 0.087 |
 | gdn_rolling | stage_q999 | 3 | 23.7 / 33 | 0.410 ± 0.039 | 0.550 ± 0.059 | 0.324 ± 0.007 | 0.806 ± 0.082 | 0.386 ± 0.008 | 3.285 ± 0.442 | 0.293 ± 0.014 |
 | gdn_rolling | stage_q999_persist | 3 | 20.3 / 33 | 0.506 ± 0.030 | 0.539 ± 0.038 | 0.326 ± 0.027 | 0.814 ± 0.129 | 0.387 ± 0.074 | 3.389 ± 0.392 | 0.313 ± 0.038 |
 | gdn_rolling | stage_fw | 3 | 22.3 / 33 | 0.447 ± 0.022 | 0.537 ± 0.020 | 0.356 ± 0.050 | 0.839 ± 0.107 | 0.429 ± 0.019 | 3.284 ± 0.437 | 0.303 ± 0.025 |
 | gdn_rolling | stage_fw_persist | 3 | 19.3 / 33 | 0.518 ± 0.013 | 0.549 ± 0.051 | 0.345 ± 0.034 | 0.853 ± 0.106 | 0.423 ± 0.070 | 3.452 ± 0.235 | 0.303 ± 0.025 |
+| gdn_rolling | stage_fw_two_scale | 3 | 27.0 / 33 | 0.641 ± 0.027 | 0.592 ± 0.037 | 0.555 ± 0.040 | 0.939 ± 0.033 | 0.516 ± 0.023 | 3.156 ± 0.270 | 0.525 ± 0.038 |
+| gdn_rolling | stage_fw_two_scale_persist | 3 | 25.7 / 33 | 0.664 ± 0.051 | 0.637 ± 0.042 | 0.531 ± 0.023 | 0.934 ± 0.020 | 0.532 ± 0.009 | 3.099 ± 0.144 | 0.515 ± 0.025 |
 | gdn_teststats | stage_q999 | 3 | 19.0 / 33 | 0.476 ± 0.055 | 0.585 ± 0.088 | 0.437 ± 0.045 | 0.808 ± 0.042 | 0.420 ± 0.016 | 3.378 ± 0.265 | 0.273 ± 0.025 |
 | gdn_teststats | stage_q999_persist | 3 | 17.7 / 33 | 0.567 ± 0.012 | 0.556 ± 0.062 | 0.391 ± 0.079 | 0.791 ± 0.046 | 0.377 ± 0.036 | 3.431 ± 0.305 | 0.303 ± 0.043 |
 | gdn_teststats | stage_fw | 3 | 19.0 / 33 | 0.443 ± 0.061 | 0.569 ± 0.105 | 0.421 ± 0.021 | 0.808 ± 0.042 | 0.423 ± 0.015 | 3.328 ± 0.195 | 0.253 ± 0.014 |
 | gdn_teststats | stage_fw_persist | 3 | 17.3 / 33 | 0.548 ± 0.071 | 0.556 ± 0.101 | 0.383 ± 0.055 | 0.811 ± 0.052 | 0.388 ± 0.026 | 3.465 ± 0.351 | 0.283 ± 0.038 |
+| gdn_teststats | stage_fw_two_scale | 3 | 25.3 / 33 | 0.685 ± 0.027 | 0.592 ± 0.066 | 0.579 ± 0.016 | 0.947 ± 0.019 | 0.506 ± 0.025 | 3.105 ± 0.245 | 0.525 ± 0.014 |
+| gdn_teststats | stage_fw_two_scale_persist | 3 | 23.3 / 33 | 0.742 ± 0.011 | 0.574 ± 0.078 | 0.568 ± 0.080 | 0.942 ± 0.023 | 0.484 ± 0.018 | 3.179 ± 0.233 | 0.525 ± 0.029 |
 
 Published: gdn F1=0.81 (point-wise); usad F1=0.846 (point-adjusted)
+
+## Boiling-frog experiment (SWaT, synthetic slow ramps)
+
+A tank-level reading (LIT101/301/401) ramps to 25% beyond its training range over the given time, then holds 30 min; ramps are inserted into attack-free test stretches. Detected = a new alarm starts during the ramp. In brackets: new alarms in the same windows with no ramp (chance). 3 seeds.
+
+| ramp | fixed | rolling | two-scale | two-scale median TTD (min) |
+|---|---|---|---|---|
+| 10 min | 3/36 (1/12) | 6/36 (2/12) | 20/36 (2/12) | 8 |
+| 60 min | 6/36 (2/12) | 9/36 (3/12) | 27/36 (2/12) | 49 |
+| 180 min | 6/36 (2/12) | 9/36 (3/12) | 27/36 (4/12) | 145 |
+| 360 min | 7/36 (2/12) | 6/36 (2/12) | 33/36 (6/12) | 194 |
+| 720 min | 0/18 (0/6) | 3/18 (1/6) | 18/18 (1/6) | 585 |

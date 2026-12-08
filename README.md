@@ -254,8 +254,45 @@ Findings:
 - Family-wise thresholds give the same F1 as per-stage thresholds but fewer alarm segments with fixed statistics (27 against 40), so an operator gets fewer, more precise alerts.
 - Remaining false alarms: a roughly 15-hour stretch after the hour-33 attacks, when the plant stays in an abnormal state (gating stops the normaliser from adapting to it, by design), plus a periodic process spike that sits at the threshold.
 
+### 4. Two-timescale alarm and the boiling-frog test (`alarms.envelope_*`, `scripts/boiling_frog.py`)
+
+**Problem.** A rolling baseline adapts to slow change, so a patient attacker could ramp a reading slowly enough to be absorbed ("boiling frog"). Testing this exposed something stronger: GDN does not notice a smooth tank ramp at *any* speed we tried, with fixed or rolling statistics. It predicts each reading from the previous 50 s, and a smooth ramp is predictable from step to step.
+
+**Fix.** Add a slow channel that never adapts: an *operating envelope*. Each physically bounded sensor (tank levels LIT, flows FIT, pressures PIT/DPIT; 16 of the 51) must stay inside its training range, give or take a tolerance taken from validation data (5% of the range, or its validation excursion + 2%). Chemical analysers (AIT) are left out because their chemistry drifts naturally; pumps and valves are on/off states. Alarm = fast channel (rolling GDN score) OR slow channel, with the same 3-of-5 persistence. Validation data only, no labels; the design was fixed before looking at test results.
+
+**Boiling-frog experiment** (synthetic, 3 seeds): a tank-level reading (LIT101/301/401) ramps to 25% beyond its training range over 10 min to 12 h, then holds 30 min. Ramps go only into attack-free stretches of the real test set. Detected = a new alarm starts during the ramp. In brackets: new alarms in the same windows with no ramp (chance).
+
+| ramp | fixed | rolling | two-timescale | two-timescale median time to detect |
+|---|---|---|---|---|
+| 10 min | 3/36 (1/12) | 6/36 (2/12) | **20/36** (2/12) | 8 min |
+| 1 h | 6/36 (2/12) | 9/36 (3/12) | **27/36** (2/12) | 49 min |
+| 3 h | 6/36 (2/12) | 9/36 (3/12) | **27/36** (4/12) | 145 min |
+| 6 h | 7/36 (2/12) | 6/36 (2/12) | **33/36** (6/12) | 194 min |
+| 12 h | 0/18 (0/6) | 3/18 (1/6) | **18/18** (1/6) | 585 min |
+
+GDN alone (fixed or rolling) detects ramps at exactly its chance rate: none of its "detections" are caused by the ramp. The two-timescale alarm catches 56–100%, well above chance, but only once the reading leaves the normal range (for a 12 h ramp, about 9.7 h in).
+
+**Effect on the real SWaT test** (3 seeds, mean ± std, 3-of-5 persistence):
+
+| alarm | precision | point-wise F1 | composite F1 | attacks detected (event recall) | alarm segments |
+|---|---|---|---|---|---|
+| rolling GDN only | 0.57 ± 0.28 | **0.60 ± 0.15** | 0.46 ± 0.08 | 0.45 ± 0.04 | 36 |
+| **two-timescale (rolling + envelope)** | 0.40 ± 0.10 | 0.53 ± 0.09 | **0.49 ± 0.08** | **0.67 ± 0.01** | 92 |
+| envelope alone (reference) | 0.53 | 0.65 | 0.55 | 0.57 | 101 |
+
+| stage localisation (family-wise, persistence) | attacks detected / 33 | right stage, onset | right stage, peak | right stage end-to-end (misses = wrong) |
+|---|---|---|---|---|
+| rolling GDN only | 19.3 | 0.52 ± 0.01 | 0.55 ± 0.05 | 0.30 ± 0.03 |
+| **two-timescale** | **25.7** | **0.66 ± 0.05** | **0.64 ± 0.04** | **0.52 ± 0.03** |
+
+Findings:
+
+- The two-timescale alarm catches more real attacks (45% → 67%), raises composite F1 (0.46 → 0.49), and lifts end-to-end right-stage localisation from 0.30 to 0.52.
+- The cost is precision: the envelope adds false alarms (point-wise F1 0.60 → 0.53; alarm segments 36 → 92). We did not tune it further, because that would need held-out labelled data.
+- The envelope on its own scores F1 0.65 on SWaT. Many SWaT attacks push a physical sensor out of range, so a plain range check is a strong baseline that published deep models are rarely compared against.
+
 ### Difference from the state of the art
 
 - **GDN** (Deng & Hooi 2021) ranks *sensors* for explanation, but does not evaluate the ranking against ground truth. Its official code normalises with test-set statistics, which needs future data.
 - **Garg et al. 2021** score *sensor*-level root-cause ranking (HitRate@k) with an oracle threshold.
-- This project (a) evaluates operator-level **stage** localisation of deployable alarms, (b) calibrates stage alarms to one plant-wide false-alarm budget, and (c) replaces test-set normalisation with a causal, gated rolling normaliser.
+- This project (a) evaluates operator-level **stage** localisation of deployable alarms, (b) calibrates stage alarms to one plant-wide false-alarm budget, (c) replaces test-set normalisation with a causal, gated rolling normaliser, and (d) shows that GDN is blind to smooth ramps and closes that gap with a non-adaptive operating envelope (two-timescale alarm), tested against an adaptive "boiling frog" attacker.

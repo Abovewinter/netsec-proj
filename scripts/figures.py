@@ -140,12 +140,47 @@ def stage_heatmap(run: str) -> Path | None:
     return out
 
 
+def boiling_frog() -> Path | None:
+    """Detection rate of slow tank ramps: GDN rolling alone vs two-timescale, with chance level."""
+    f = RESULTS / "boiling_frog.json"
+    if not f.exists():
+        return None
+    sm = json.loads(f.read_text())["summary"]
+    durs = sorted({int(k.split("|")[-1]) for k in sm if not k.startswith("control")})
+    names = {"rolling": "GDN, rolling baseline only", "two-scale": "two-timescale (rolling + envelope)"}
+    x = np.arange(len(durs))
+    w = 0.36
+    fig, ax = plt.subplots(figsize=(8.5, 3.6))
+    for i, m in enumerate(names):
+        rate = [100 * sm[f"{m}|{d}"]["detected"] / sm[f"{m}|{d}"]["n"] for d in durs]
+        chance = [100 * sm[f"control|{m}|{d}"]["detected"] / sm[f"control|{m}|{d}"]["n"] for d in durs]
+        xs = x + (i - 0.5) * (w + 0.02)
+        b = ax.bar(xs, rate, w, color=SERIES[i], label=names[m])
+        ax.bar_label(b, fmt="%.0f%%", fontsize=8, color=INK_2, padding=2)
+        ax.scatter(xs, chance, marker="_", s=260, color=INK, linewidths=2, zorder=3,
+                   label="same windows, no ramp (chance)" if i == 1 else None)
+    ax.set_xticks(x, [f"{d} min" if d < 60 else f"{d // 60} h" for d in durs])
+    ax.set_xlabel("time the attacker takes to ramp the tank level out of range")
+    ax.set_ylabel("ramps detected (%)")
+    ax.set_ylim(0, 112)
+    ax.grid(axis="x", visible=False)
+    ax.set_title("GDN alone never beats chance on a slow tank ramp; the envelope catches it",
+                 loc="left", fontsize=11)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, fontsize=8)
+    out = RESULTS / "fig_boiling_frog.png"
+    fig.tight_layout()
+    fig.savefig(out, dpi=150)
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     for f in sorted(RESULTS.glob("*_s0_scores.npz")):
         run = f.name.removesuffix("_scores.npz")
         print(score_trace(run), stage_heatmap(run) or "")
     for ds in ["swat", "wadi"]:
         print(protocol_bars(ds) or "")
+    print(boiling_frog() or "")
 
 
 if __name__ == "__main__":

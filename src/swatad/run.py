@@ -10,7 +10,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .alarms import k_of_n, stage_alarms, stage_ratio, stage_thresholds, stage_thresholds_fw
+from .alarms import (envelope_alarms, envelope_stage_alarms, envelope_tolerance, k_of_n, physical_mask,
+                     stage_alarms, stage_ratio, stage_thresholds, stage_thresholds_fw)
 from .data import load_split
 from .localise import event_true_stages, load_raw_test_labels, localise_events
 from .metrics import evaluate, threshold_best_f1, threshold_val_max, threshold_val_quantile
@@ -124,6 +125,17 @@ def main(argv: list[str] | None = None) -> dict:
     # Plant-aware alarms (original modification); k, n fixed a priori, not tuned on labels.
     persisted = k_of_n(scores >= thresholds["val_q999"], PERSIST_K, PERSIST_N)
     metrics["val_q999_persist"] = evaluate(persisted, labels, 0.5)
+    # Two-timescale alarm (original modification): fast channel = the score above,
+    # slow channel = fixed operating envelope of physically bounded sensors.
+    # Tolerances come from validation data only; no labels.
+    tol = envelope_tolerance(split.val, split.columns)
+    env = envelope_alarms(split.test, tol)
+    slow = env.any(axis=1)
+    fast = scores >= thresholds["val_q999"]
+    metrics["envelope_persist"] = evaluate(k_of_n(slow, PERSIST_K, PERSIST_N), labels, 0.5)
+    metrics["two_scale"] = evaluate((fast | slow).astype(np.int8), labels, 0.5)
+    metrics["two_scale_persist"] = evaluate(k_of_n(fast | slow, PERSIST_K, PERSIST_N), labels, 0.5)
+    envelope_info = {c: float(t) for c, t, m in zip(split.columns, tol, physical_mask(split.columns)) if m}
     stage_info, localisation = None, None
     if hasattr(det, "sensor_scores"):
         sensor, val_sensor = det.sensor_scores(split.test), det.sensor_scores(split.val)
@@ -139,6 +151,16 @@ def main(argv: list[str] | None = None) -> dict:
             persist_cols = np.stack([k_of_n(a, PERSIST_K, PERSIST_N) for a in alarms.T], axis=1).astype(bool)
             stage_sets[blk] = (ratio, alarms)
             stage_sets[f"{blk}_persist"] = (ratio, persist_cols)
+        # two-timescale per stage: family-wise fast alarms OR the stage's envelope alarms
+        env_stage, _ = envelope_stage_alarms(env, split.columns)
+        fw_alarms, _ = stage_alarms(sensor, split.columns, th_fw)
+        fw_ratio, _ = stage_ratio(sensor, split.columns, th_fw)
+        two = fw_alarms | env_stage
+        metrics["stage_fw_two_scale"] = evaluate(two.any(axis=1).astype(np.int8), labels, 0.5)
+        metrics["stage_fw_two_scale_persist"] = evaluate(k_of_n(two.any(axis=1), PERSIST_K, PERSIST_N), labels, 0.5)
+        stage_sets["stage_fw_two_scale"] = (fw_ratio, two)
+        stage_sets["stage_fw_two_scale_persist"] = (
+            fw_ratio, np.stack([k_of_n(a, PERSIST_K, PERSIST_N) for a in two.T], axis=1).astype(bool))
         stage_info = {"stages": stages, "thresholds": th, "thresholds_fw": th_fw}
         localisation = stage_localisation(args.dataset, labels, stages, stage_sets)
     out = {
@@ -150,6 +172,7 @@ def main(argv: list[str] | None = None) -> dict:
         "metrics": metrics,
         "stage_alarms": stage_info,
         "stage_localisation": localisation,
+        "envelope_tolerance": envelope_info,
     }
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / f"{name}.json").write_text(json.dumps(out, indent=2, default=float))

@@ -1,0 +1,5988 @@
+{
+ "rows": [
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 77.16666666666667
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 77.16666666666667
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 168.5
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 193.5
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 46.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 46.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 51.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 51.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 8.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 9.833333333333334
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 50.333333333333336
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 77.16666666666667
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 150.66666666666666
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 77.16666666666667
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 301.0
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 193.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 46.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 46.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 601.6666666666666
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 51.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 51.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 8.333333333333334
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 8.833333333333334
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 49.0
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 77.16666666666667
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 146.16666666666666
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 77.16666666666667
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 292.1666666666667
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 193.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 46.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 46.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 584.0
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 51.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 51.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 7.833333333333333
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 12.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 45.0
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 52.833333333333336
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 52.833333333333336
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 134.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 77.16666666666667
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 109.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 20.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 268.8333333333333
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 193.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 46.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 46.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 537.5
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 51.666666666666664
+  },
+  {
+   "seed": 0,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 51.666666666666664
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 6.5
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 6.5
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 34.833333333333336
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 6.5
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 34.833333333333336
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 90.16666666666667
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 193.5
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 8.666666666666666
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 8.666666666666666
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 6.333333333333333
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 50.333333333333336
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 50.166666666666664
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 6.333333333333333
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 48.833333333333336
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 150.66666666666666
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 34.833333333333336
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 6.333333333333333
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 145.83333333333334
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 303.1666666666667
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 301.0
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 34.833333333333336
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 90.16666666666667
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 193.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 297.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 601.6666666666666
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 585.8333333333334
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 8.333333333333334
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 8.166666666666666
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 6.333333333333333
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 8.833333333333334
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 49.0
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 45.333333333333336
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 6.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 51.833333333333336
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 146.16666666666666
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 34.833333333333336
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 6.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 154.83333333333334
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 292.1666666666667
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 34.833333333333336
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 90.16666666666667
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 193.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 302.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 584.0
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 600.3333333333334
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 7.833333333333333
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 7.666666666666667
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 6.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 9.666666666666666
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 45.0
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 46.333333333333336
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 6.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 56.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 48.666666666666664
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 134.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 89.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 6.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 169.16666666666666
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 145.33333333333334
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 268.8333333333333
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 89.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 90.16666666666667
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 193.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 279.8333333333333
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 537.5
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 1,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 599.8333333333334
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 7.0
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 7.0
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 62.833333333333336
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 0.0
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 0.0
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 125.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 126.0
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 123.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 125.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 126.0
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 123.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 193.5
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "none (control)",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 8.333333333333334
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 6.833333333333333
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 6.833333333333333
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 50.333333333333336
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 62.833333333333336
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 0.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 0.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 48.833333333333336
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 150.66666666666666
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 125.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 126.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 123.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 145.83333333333334
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 301.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 125.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 126.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 123.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 193.5
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 297.5
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 601.6666666666666
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT101",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 585.8333333333334
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 8.166666666666666
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 7.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 7.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 8.833333333333334
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 49.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 62.833333333333336
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 0.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 0.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 51.833333333333336
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 146.16666666666666
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 125.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 126.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 123.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 154.83333333333334
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 292.1666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 125.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 126.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 123.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 193.5
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 302.5
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 584.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT301",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 600.3333333333334
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 7.833333333333333
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 7.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 12960,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 7.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 9.666666666666666
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 10,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 45.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 62.833333333333336
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 0.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 13440,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 0.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 56.5
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 60,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 48.666666666666664
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 134.5
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 125.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 126.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 123.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 26460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 169.16666666666666
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 180,
+   "start": 37320,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 145.33333333333334
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 268.8333333333333
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "fixed",
+   "detected": true,
+   "ttd_min": 125.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "rolling",
+   "detected": true,
+   "ttd_min": 126.0
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 14460,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 123.66666666666667
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 30420,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 193.5
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 360,
+   "start": 41220,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 279.8333333333333
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 2160,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 537.5
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "fixed",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "rolling",
+   "detected": false,
+   "ttd_min": null
+  },
+  {
+   "seed": 2,
+   "sensor": "LIT401",
+   "ramp_min": 720,
+   "start": 39120,
+   "method": "two-scale",
+   "detected": true,
+   "ttd_min": 599.8333333333334
+  }
+ ],
+ "summary": {
+  "control|fixed|10": {
+   "n": 12,
+   "detected": 1
+  },
+  "fixed|10": {
+   "n": 36,
+   "detected": 3,
+   "rate": 0.08333333333333333,
+   "ttd_median_min": 6.333333333333333
+  },
+  "control|fixed|60": {
+   "n": 12,
+   "detected": 2
+  },
+  "fixed|60": {
+   "n": 36,
+   "detected": 6,
+   "rate": 0.16666666666666666,
+   "ttd_median_min": 34.66666666666667
+  },
+  "control|fixed|180": {
+   "n": 12,
+   "detected": 2
+  },
+  "fixed|180": {
+   "n": 36,
+   "detected": 6,
+   "rate": 0.16666666666666666,
+   "ttd_median_min": 66.08333333333334
+  },
+  "control|fixed|360": {
+   "n": 12,
+   "detected": 2
+  },
+  "fixed|360": {
+   "n": 36,
+   "detected": 7,
+   "rate": 0.19444444444444445,
+   "ttd_median_min": 125.66666666666667
+  },
+  "control|fixed|720": {
+   "n": 6,
+   "detected": 0
+  },
+  "fixed|720": {
+   "n": 18,
+   "detected": 0,
+   "rate": 0.0,
+   "ttd_median_min": null
+  },
+  "control|rolling|10": {
+   "n": 12,
+   "detected": 2
+  },
+  "rolling|10": {
+   "n": 36,
+   "detected": 6,
+   "rate": 0.16666666666666666,
+   "ttd_median_min": 8.416666666666668
+  },
+  "control|rolling|60": {
+   "n": 12,
+   "detected": 3
+  },
+  "rolling|60": {
+   "n": 36,
+   "detected": 9,
+   "rate": 0.25,
+   "ttd_median_min": 20.5
+  },
+  "control|rolling|180": {
+   "n": 12,
+   "detected": 3
+  },
+  "rolling|180": {
+   "n": 36,
+   "detected": 9,
+   "rate": 0.25,
+   "ttd_median_min": 77.16666666666667
+  },
+  "control|rolling|360": {
+   "n": 12,
+   "detected": 2
+  },
+  "rolling|360": {
+   "n": 36,
+   "detected": 6,
+   "rate": 0.16666666666666666,
+   "ttd_median_min": 86.33333333333333
+  },
+  "control|rolling|720": {
+   "n": 6,
+   "detected": 1
+  },
+  "rolling|720": {
+   "n": 18,
+   "detected": 3,
+   "rate": 0.16666666666666666,
+   "ttd_median_min": 51.666666666666664
+  },
+  "control|two-scale|10": {
+   "n": 12,
+   "detected": 2
+  },
+  "two-scale|10": {
+   "n": 36,
+   "detected": 20,
+   "rate": 0.5555555555555556,
+   "ttd_median_min": 8.333333333333334
+  },
+  "control|two-scale|60": {
+   "n": 12,
+   "detected": 2
+  },
+  "two-scale|60": {
+   "n": 36,
+   "detected": 27,
+   "rate": 0.75,
+   "ttd_median_min": 48.833333333333336
+  },
+  "control|two-scale|180": {
+   "n": 12,
+   "detected": 4
+  },
+  "two-scale|180": {
+   "n": 36,
+   "detected": 27,
+   "rate": 0.75,
+   "ttd_median_min": 145.33333333333334
+  },
+  "control|two-scale|360": {
+   "n": 12,
+   "detected": 6
+  },
+  "two-scale|360": {
+   "n": 36,
+   "detected": 33,
+   "rate": 0.9166666666666666,
+   "ttd_median_min": 193.5
+  },
+  "control|two-scale|720": {
+   "n": 6,
+   "detected": 1
+  },
+  "two-scale|720": {
+   "n": 18,
+   "detected": 18,
+   "rate": 1.0,
+   "ttd_median_min": 584.9166666666667
+  }
+ }
+}

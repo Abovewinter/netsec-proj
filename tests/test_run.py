@@ -50,7 +50,9 @@ def test_run_gdn_stage_localisation_and_rescore(tmp_path, monkeypatch):
     assert {"stage_q999", "stage_fw", "stage_fw_persist"} <= set(out["metrics"])
     assert len(out["stage_alarms"]["thresholds_fw"]) == 6
     loc = out["stage_localisation"]
-    assert set(loc) == {"stage_q999", "stage_q999_persist", "stage_fw", "stage_fw_persist"}
+    assert set(loc) == {"stage_q999", "stage_q999_persist", "stage_fw", "stage_fw_persist",
+                        "stage_fw_two_scale", "stage_fw_two_scale_persist"}
+    assert {"two_scale", "two_scale_persist", "stage_fw_two_scale_persist"} <= set(out["metrics"])
     ev = loc["stage_fw"]["events"][0]
     assert ev["detected"] and ev["onset"] == 3     # the attacked stage is named first
 

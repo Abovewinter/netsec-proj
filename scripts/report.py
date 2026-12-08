@@ -8,8 +8,10 @@ import numpy as np
 
 RESULTS = Path("results")
 BLOCKS = ["best_f1", "val_max", "val_q999", "val_q999_persist", "stage_q999", "stage_q999_persist",
-          "stage_fw", "stage_fw_persist"]
-LOC_BLOCKS = ["stage_q999", "stage_q999_persist", "stage_fw", "stage_fw_persist"]
+          "stage_fw", "stage_fw_persist", "envelope_persist", "two_scale", "two_scale_persist",
+          "stage_fw_two_scale", "stage_fw_two_scale_persist"]
+LOC_BLOCKS = ["stage_q999", "stage_q999_persist", "stage_fw", "stage_fw_persist",
+              "stage_fw_two_scale", "stage_fw_two_scale_persist"]
 LOC_COLS = ["onset_acc", "peak_acc", "upstream_acc", "any_hit", "stage_precision", "mean_alarmed_stages", "onset_acc_all"]
 COLS = ["precision", "recall", "f1", "pa_f1", "event_recall", "event_precision", "composite_f1",
         "ttd_median_s", "n_alarm_segments"]
@@ -69,6 +71,24 @@ def main() -> None:
         pub = [(mdl, p[ds]) for mdl, p in published.items() if p.get(ds, {}).get("f1") is not None]
         if pub:
             lines += ["", "Published: " + "; ".join(f"{m} F1={p['f1']} ({p['protocol']})" for m, p in pub)]
+        lines.append("")
+    frog = RESULTS / "boiling_frog.json"
+    if frog.exists():
+        sm = json.loads(frog.read_text())["summary"]
+        durs = sorted({int(k.split("|")[-1]) for k in sm if not k.startswith("control")})
+        lines += ["## Boiling-frog experiment (SWaT, synthetic slow ramps)", "",
+                  "A tank-level reading (LIT101/301/401) ramps to 25% beyond its training range over the given "
+                  "time, then holds 30 min; ramps are inserted into attack-free test stretches. Detected = a new "
+                  "alarm starts during the ramp. In brackets: new alarms in the same windows with no ramp "
+                  "(chance). 3 seeds.", "",
+                  "| ramp | " + " | ".join(["fixed", "rolling", "two-scale"]) + " | two-scale median TTD (min) |",
+                  "|---|---|---|---|---|"]
+        for d in durs:
+            cells = [f"{sm[f'{m}|{d}']['detected']}/{sm[f'{m}|{d}']['n']} "
+                     f"({sm[f'control|{m}|{d}']['detected']}/{sm[f'control|{m}|{d}']['n']})"
+                     for m in ("fixed", "rolling", "two-scale")]
+            ttd = sm[f"two-scale|{d}"]["ttd_median_min"]
+            lines.append(f"| {d} min | " + " | ".join(cells) + f" | {ttd:.0f} |" if ttd is not None else " | – |")
         lines.append("")
     (RESULTS / "summary.md").write_text("\n".join(lines))
     print("\n".join(lines))
