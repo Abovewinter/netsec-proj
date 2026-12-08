@@ -18,11 +18,10 @@ def test_root_cause_list_shape():
 
 def test_event_true_stages_maps_by_overlap():
     causes = [["LIT101"], ["AIT202", "P302"], [], ["FIT401"]]
-    # events 3 and 4 are 5 raw steps apart: they merge after 10x downsampling
     raw = raw_with_events([(100, 50), (300, 80), (600, 40), (645, 40)], 1000)
     _, ds = downsample_median(np.zeros((1000, 1)), raw, 10)
     truth = event_true_stages(ds, raw, 10, causes)
-    assert truth == [[1], [2, 3], [4]]          # merged event: unknown + stage 4
+    assert truth == [[1], [2, 3], [4]]
 
 
 def test_event_true_stages_rejects_mismatch():
@@ -38,15 +37,15 @@ def test_localise_onset_ignores_stage_already_alarming():
     labels[20:30] = 1
     alarms = np.zeros((T, 3), dtype=bool)
     ratio = np.zeros((T, 3))
-    alarms[:, 2] = True                         # stage 4 drifts: alarms all the time
-    ratio[:, 2] = 5.0                           # ...and loudly
-    alarms[23:30, 1] = True                     # stage 3 starts alarming during the attack
+    alarms[:, 2] = True
+    ratio[:, 2] = 5.0
+    alarms[23:30, 1] = True
     ratio[23:30, 1] = 2.0
     out = localise_events(ratio, alarms, stages, labels, [[3]])
     ev = out["events"][0]
     assert ev["alarmed"] == [3, 4]
-    assert ev["onset"] == 3                     # new alarm wins
-    assert ev["peak"] == 4                      # the loudest is the drifting stage
+    assert ev["onset"] == 3
+    assert ev["peak"] == 4
     assert out["onset_acc"] == 1.0 and out["peak_acc"] == 0.0
     assert out["any_hit"] == 1.0 and out["stage_precision"] == 0.5
 
@@ -58,11 +57,11 @@ def test_localise_missed_and_unknown_events():
     labels[20:25] = 1
     labels[40:45] = 1
     alarms = np.zeros((50, 2), dtype=bool)
-    alarms[6, 0] = True                         # event 1 detected at stage 1
+    alarms[6, 0] = True
     out = localise_events(alarms.astype(float) * 2, alarms, stages, labels, [[1], [2], []])
     assert out["n_known"] == 2 and out["n_detected_known"] == 1
     assert out["onset_acc"] == 1.0
-    assert out["onset_acc_all"] == 0.5          # the missed event counts as wrong
+    assert out["onset_acc_all"] == 0.5
     assert out["events"][1]["onset"] is None
 
 
@@ -73,9 +72,9 @@ def test_localise_upstream_prefers_earliest_upstream_stage():
     labels[10:20] = 1
     alarms = np.zeros((T, 3), dtype=bool)
     ratio = np.zeros((T, 3))
-    alarms[11:20, 2] = True; ratio[11:20, 2] = 4.0      # downstream stage 5 first and loudest
-    alarms[13:20, 0] = True; ratio[13:20, 0] = 1.5      # stage 1 two steps later
-    alarms[18:20, 1] = True; ratio[18:20, 1] = 1.2      # stage 2 too late to count
+    alarms[11:20, 2] = True; ratio[11:20, 2] = 4.0
+    alarms[13:20, 0] = True; ratio[13:20, 0] = 1.5
+    alarms[18:20, 1] = True; ratio[18:20, 1] = 1.2
     out = localise_events(ratio, alarms, stages, labels, [[1]], onset_window=3)
     ev = out["events"][0]
     assert (ev["onset"], ev["peak"], ev["upstream"]) == (5, 5, 1)

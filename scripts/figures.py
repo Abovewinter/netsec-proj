@@ -1,8 +1,3 @@
-"""Static figures for the report/slides from results/*.json and *_scores.npz.
-
-Colours: the dataviz reference palette (categorical slots 1-3 validated
-all-pairs; sequential blue ramp). Light theme, for slides and print.
-"""
 import json
 import sys
 from pathlib import Path
@@ -14,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from report import NAME, RESULTS  # noqa: E402
+from report import NAME, RESULTS
 
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a"]
 INK, INK_2, GRID, SURFACE, BAND = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb", "#d9d8d4"
@@ -44,7 +39,7 @@ def score_trace(run: str) -> Path:
     t = meta["metrics"]["val_q999"]["threshold"]
     ax.axhline(t, color=INK_2, lw=1, ls="--", label="threshold (val 99.9%)")
     ax.set_yscale("symlog")
-    ax.set_ylim(bottom=max(float(d["scores"].min()), -1.0))  # GDN scores dip just below 0, never far
+    ax.set_ylim(bottom=max(float(d["scores"].min()), -1.0))
     ax.set_xlabel("hours into attack set")
     ax.set_title(f"{run}: anomaly score over the test period", loc="left", fontsize=11)
     ax.legend(loc="upper right", ncol=3)
@@ -89,12 +84,6 @@ def protocol_bars(dataset: str) -> Path | None:
 
 
 def stage_heatmap(run: str) -> Path | None:
-    """Stage alarms (family-wise thresholds, 3-of-5 persistence per stage).
-
-    Where root-cause labels exist (SWaT), each attack is outlined in orange on
-    the row of the stage that was really attacked, so a correct localisation
-    shows as blue inside an orange box.
-    """
     d = np.load(RESULTS / f"{run}_scores.npz")
     if "sensor_scores" not in d:
         return None
@@ -120,7 +109,6 @@ def stage_heatmap(run: str) -> Path | None:
                 if st in stages:
                     i = stages.index(st)
                     x0, x1 = hours[ev["start"]], hours[min(ev["end"], len(hours) - 1)]
-                    # keep 1-2 minute attacks visible on a 5-day axis
                     ax1.add_patch(Rectangle((x0, i - 0.5), max(x1 - x0, 0.004 * hours[-1]), 1,
                                             fill=False, ec=SERIES[1], lw=1.2))
         ax0.plot([], [], color=SERIES[1], lw=1.2, label="truly attacked stage (box below)")

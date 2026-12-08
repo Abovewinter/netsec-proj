@@ -178,7 +178,7 @@ Open **http://localhost:3000** in a browser.
 Needs `data\processed\` (step 6) and `models\swat_gdn_s0.pkl` (step 7b). In one terminal, from the project root:
 
 ```powershell
-python -m swatad.serve           # scores the test set once (~1 min), then: GDN detector: http://127.0.0.1:8000
+python -m swatad.serve           # ~10 s to start, then: GDN live detector: http://127.0.0.1:8000
 ```
 
 In a second terminal:
@@ -188,7 +188,12 @@ cd simulation
 $env:DETECTOR_URL="http://127.0.0.1:8000"; npm start     # macOS/Linux: DETECTOR_URL=http://127.0.0.1:8000 npm start
 ```
 
-The first log row now reads *GDN detector · replayed SWaT attacks*. The demo has no live sensors, so each click is matched to a real recorded SWaT attack on the same equipment, and each check feeds the next 3 minutes of that attack through the model. An attack is detected when its stage alarms (family-wise thresholds, 3-of-5 persistence, rolling normalisation). Idle checks replay normal test data, so any false alarm is the model's own. Equipment with no recorded attack (e.g. PLCs, T603) borrows an attack from the same stage. Repairs are still simulated.
+The first log row now reads *GDN detector · live SWaT feed*. The SWaT test recording plays at 20× real time, and the model scores each 10-second step as it arrives. The tanks and pumps follow the recorded sensor values.
+
+- **Recorded attacks** show up on their equipment when the recording reaches them, the first about 1.5 minutes in and then every few minutes. The log says whether the model caught them.
+- **Clicking equipment** injects an attack that fakes one of its signals: a step change, a frozen value or an oscillation. The model really scores it. Expect misses on tank levels and frozen values: the model only notices values that look impossible, not ones that look plausible.
+
+Details are in `simulation/README.md` under "Trained model".
 
 ## 10. Troubleshooting
 

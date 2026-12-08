@@ -1,4 +1,3 @@
-"""Aggregate results/*.json into results/summary.md (mean ± std over seeds)."""
 import json
 import re
 from collections import defaultdict

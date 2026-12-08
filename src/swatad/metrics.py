@@ -1,22 +1,14 @@
-"""Thresholds and detection metrics.
-
-Besides the usual point-wise scores we report point-adjusted scores (to show
-how much they inflate results), event-level precision/recall, composite F1
-(Garg et al. 2021: point-wise precision x event-wise recall) and time-to-detect.
-"""
 import numpy as np
 from sklearn.metrics import average_precision_score, precision_recall_curve, roc_auc_score
 
 
 def segments(binary: np.ndarray) -> list[tuple[int, int]]:
-    """Half-open [start, end) runs of ones."""
     b = np.concatenate([[0], np.asarray(binary, dtype=np.int8), [0]])
     edges = np.flatnonzero(np.diff(b))
     return list(zip(edges[::2].tolist(), edges[1::2].tolist()))
 
 
 def point_adjust(pred: np.ndarray, labels: np.ndarray) -> np.ndarray:
-    """Mark a whole attack segment as detected if any point inside it is."""
     out = np.asarray(pred, dtype=np.int8).copy()
     for s, e in segments(labels):
         if out[s:e].any():
@@ -25,7 +17,6 @@ def point_adjust(pred: np.ndarray, labels: np.ndarray) -> np.ndarray:
 
 
 def threshold_best_f1(scores: np.ndarray, labels: np.ndarray) -> float:
-    """Oracle threshold (uses labels): what most papers report."""
     p, r, t = precision_recall_curve(labels, scores)
     f1 = 2 * p * r / np.maximum(p + r, 1e-12)
     return float(t[np.argmax(f1[:-1])])

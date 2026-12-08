@@ -1,16 +1,12 @@
 #!/usr/bin/env bash
-# Full experiment grid. Usage: bash scripts/run_all.sh  (from the repo root)
-# Resumable: a run whose results/<name>.json exists is skipped; a failing run is
-# logged and the grid continues.
 set -uo pipefail
-# venv python: Linux/macOS layout, else Windows (Git Bash) layout
 PY=.venv/bin/python
 [[ -x $PY ]] || PY=.venv/Scripts/python.exe
 
-run() {  # run <dataset> <model> <seed> [tag] [extra args...]
+run() {
   local ds=$1 m=$2 seed=$3 tag=${4:-}
   if [[ ! -f data/processed/${ds}_test.parquet ]]; then
-    return    # dataset not converted (e.g. no WADI files): skip quietly
+    return
   fi
   shift 4 2>/dev/null || shift $#
   if [[ -f results/${ds}_${m}${tag}_s${seed}.json ]]; then

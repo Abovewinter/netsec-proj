@@ -1,4 +1,3 @@
-// Each request owns an immutable batch. New clicks cannot cancel older batches.
 export class AttackController {
  constructor({detect,onStart=()=>'',onState=()=>{},onEvent=()=>{},onSuspicion=()=>{},onMonitoring=()=>{},idFactory=()=>crypto.randomUUID(),schedule=(fn,delay)=>setTimeout(fn,delay),cancel=handle=>clearTimeout(handle),retryMisses=false,retryDelay=3000,repairDelay=3500,timeout=10000,intro='Dummy detector · simulated attacks and repairs'}){
   Object.assign(this,{intro,detect,onStart,onState,onEvent,onSuspicion,onMonitoring,idFactory,schedule,cancel,retryMisses,retryDelay,repairDelay,timeout});
@@ -40,7 +39,6 @@ export class AttackController {
   }
   const plantTargets=[...this.active.values()].map(({componentId,attackId})=>({componentId,attackId}));
   this.onMonitoring('monitoring');
-  // The log records state changes only; repeated checks and rechecks add no rows.
   if(!this.monitorReported){this.monitorReported=true;this.onEvent('monitor','P1–P6 · checking');}
   const timeout=this.schedule(()=>batch.abort.abort('timeout'),this.timeout);
   try{
@@ -56,7 +54,6 @@ export class AttackController {
    }
    const predicted=result.predictedStages??[];
    if(!Array.isArray(predicted)||predicted.some(s=>!Number.isInteger(s)||s<1||s>6))throw Error('Invalid stage predictions');
-   // Verify only healthy stages whose truth has not changed since this batch.
    for(const stageNumber of new Set(predicted)){
     const stage=`P${stageNumber}`;
     if((batch.stages.get(stage)??0)!==(this.stageVersions.get(stage)??0)||[...this.active.values()].some(t=>t.stage===stage)||this.verifications.has(stage))continue;
@@ -76,7 +73,8 @@ export class AttackController {
     if(!results.get(target.attackId).detected){
      target.state='missed';this.onState(target.componentId,'missed');if(!target.missReported){target.missReported=true;this.onEvent('missed',`${target.name} · not detected`,{componentId:target.componentId,attackIds:[target.attackId]});}continue;
     }
-    target.state='repairing';this.onState(target.componentId,'repairing');this.onEvent('detected',`${target.name} · repair started`,{componentId:target.componentId,attackIds:[target.attackId]});
+    target.state='repairing';this.onState(target.componentId,'repairing');const after=results.get(target.attackId).detectedAfter;
+    this.onEvent('detected',`${target.name} · ${Number.isFinite(after)?`detected ${after} s in · `:''}repair started`,{componentId:target.componentId,attackIds:[target.attackId]});
     const timer=this.schedule(()=>{
      this.repairTimers.delete(target.attackId);
      if(this.active.get(target.componentId)!==target||target.state!=='repairing')return;
@@ -99,7 +97,6 @@ export class AttackController {
      this.retryTimers.set(target.attackId,timer);
     }
    }
-   // The whole-plant lane has its own clock. Component clicks never reset it.
    if(!this.disposed&&this.running&&background)this.backgroundTimer=this.schedule(()=>this.monitor(false,[],true),this.retryDelay);
   }
  }

@@ -45,7 +45,21 @@ python -m swatad.serve                                  # project root; needs da
 DETECTOR_URL=http://127.0.0.1:8000 npm start            # in simulation/
 ```
 
-`swatad.serve` replays recorded SWaT attacks: each new attack ID is matched to a test-set attack whose root cause is on that component (or, failing that, its stage). Each check scores the next 18 steps (3 minutes) of it. `detected` means the component's stage alarmed. Rechecks advance the replay until the attack ends. Plant-wide checks also replay normal test data. The response keeps the dummy's shape, with `detector: "gdn"`, `simulated: false`, and a `replay` object on each target result. If the service is down, `/api/attacks` returns 502 and the UI shows a failed check. `GET /api/status` reports the active detector.
+`swatad.serve` plays the SWaT test recording as a live feed and scores every step with the trained GDN as it arrives: rolling normalisation, family-wise stage thresholds and 3-of-5 persistence, all updated one step at a time. By default it plays 2 steps per second; one step is 10 s of plant time, so 20× real time (`--speed`). Live scoring gives the same alarms as scoring the whole recording in one batch; `tests/test_serve.py` and `tests/test_serve_pipeline.py` check this.
+
+- **Data path.** The page reads the feed through `GET /api/stream` (server-sent events) and sends commands to `POST /api/live/inject` and `/api/live/stop`. Node proxies each to the Python service. `public/live.js` answers the attack controller's checks from the feed, so the log, verification and repair flow are unchanged.
+- **Plant view.** The tank gauges follow LIT101/301/401. Pumps and their pipes stop when the recording says the pump is off.
+- **Recorded attacks** appear on their equipment when the recording reaches them: the first about 1.5 minutes in, then every few minutes. At the end the recording starts again. The mapping comes from the root-cause tags in `localise.py` through `COMPONENT_TAGS`. An attack is detected when its stage alarm starts after the attack began. A stage that was already alarming must clear and alarm again, so alarms caused by drift earn no credit. The log shows how long detection took in plant time. An attack that ends undetected is logged as missed and then stopped. On this model, 19 of the 46 recorded attack-on-equipment cases are detected, after a median of 50 s. Two recorded attacks have no documented target; they are logged as such, and no false alarms are reported while they run.
+- **Injected attacks.** Clicking equipment tampers with its first SWaT signal from that step on. The type cycles per component: step change to the other end of the normal range (actuators flip), frozen reading, or oscillation every step. PLCs command their stage's actuators. The stage-6 tanks have no SWaT sensor, so they use FIT601, P602 and P603. These attacks are synthetic: the rest of the plant does not react. Repair complete, or a second click, removes the tampering.
+- **False alarms.** Alarms on stages with no attack become verification rows. Stages that just had an attack are excluded for 60 steps (10 minutes) while they settle.
+
+What the model catches when you inject:
+- **Usually caught:** step changes and oscillations on signals that rarely change in normal operation, such as standby pumps, UV401, P401, P501, the stage-6 pumps and most PLCs.
+- **Usually missed:** the same attacks on signals that move all the time anyway, such as tank levels, P101 and the dosing pumps.
+- **Never caught:** frozen readings. The forecaster only sees the last 5 steps, so a held value looks normal.
+- **Late in the recording:** from about 40% of the way in, several stage 4–5 sensors leave their training range. Forecast errors grow very large, and injected faults disappear into them.
+
+If the service is down, `/api/stream` and the commands return 502 and checks fail in the log. `GET /api/status` reports `gdn-live` or `dummy`.
 
 ## Data boundary
 
