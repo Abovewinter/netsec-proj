@@ -3,7 +3,6 @@ import { OrbitControls } from '/vendor/OrbitControls.js';
 import { flowSpeed } from './visual-response.js';
 import { routeConnections, auditConnections } from './routing.js';
 
-// World units are illustrative. Equipment ownership follows the official process image.
 export function mountPlant(canvas, onAttack) {
   const scene = new T.Scene();
   scene.background = new T.Color('#f7f6f2');
@@ -20,6 +19,8 @@ export function mountPlant(canvas, onAttack) {
   light.shadow.mapSize.set(2048,2048); Object.assign(light.shadow.camera,{left:-35,right:35,top:30,bottom:-30,near:1,far:100});light.shadow.bias=-.0003;scene.add(light);
   const root = new T.Group(); scene.add(root);
   const components = [], stages = new Map(), rotors=[],flows=[],effects=[],instruments=[];
+  let live=null;
+  const stopped=id=>live?.pumps.includes(id)&&!live.running.includes(id);
   const palette={body:0xf0eeea,lid:0xfcfbf8,steel:0xcac7c1,pipe:0xa29e97,dark:0x69665f,water:0xbdb9b1};
   const ramp=new T.DataTexture(new Uint8Array([115,160,205,248]),4,1,T.RedFormat);ramp.minFilter=T.NearestFilter;ramp.magFilter=T.NearestFilter;ramp.needsUpdate=true;
   const geometries = new Map();
@@ -38,10 +39,7 @@ export function mountPlant(canvas, onAttack) {
     const shell=mesh(parent,new T.TubeGeometry(curve,Math.max(12,Math.ceil(curve.getLength()*5)),r,10,false),0xc7c4bc,false);
     shell.userData.fluidShell=true;shell.material.transparent=true;shell.material.opacity=.14;shell.material.depthWrite=false;
     const length=curve.getLength();
-    // A continuous light band travels along arc length; the rotor confirms local speed.
     const material=new T.MeshPhysicalMaterial({color:0x0070f3,roughness:.18,metalness:0,ior:1.333,clearcoat:1,clearcoatRoughness:.12});
-    // Soft lighter-blue swells advect along the bore in world units, so they
-    // follow every bend at one speed. The band is smooth: no beads or dashes.
     const flowUniform={value:0};
     material.onBeforeCompile=shader=>{
       shader.uniforms.uFlow=flowUniform;shader.uniforms.uLength={value:length};
@@ -57,14 +55,11 @@ export function mountPlant(canvas, onAttack) {
       if(span>3){
         const direction=b.clone().sub(a).normalize(),centre=a.clone().lerp(b,.25),meter=new T.Group();
         meter.position.copy(centre);meter.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),direction);parent.add(meter);
-        // The clear chamber surrounds the uninterrupted blue bore. Tapered
-        // reducers meet the original tube at both ends of the chamber.
         for(const sign of [-1,1]){
           const reducer=mesh(meter,new T.CylinderGeometry(sign>0?r:.23,sign>0?.23:r,.18,24),palette.steel,false);reducer.position.y=sign*.45;
           const rim=mesh(meter,new T.TorusGeometry(.23,.035,8,32),palette.steel,false);rim.rotation.x=Math.PI/2;rim.position.y=sign*.35;
         }
         const glass=new T.Mesh(new T.CylinderGeometry(.23,.23,.7,24,1,true),new T.MeshPhysicalMaterial({color:0xd4e9f5,roughness:.1,transparent:true,opacity:.18,depthWrite:false,side:T.DoubleSide}));meter.add(glass);
-        // Open the bore inside the chamber so the rotor is visible through water.
         const geometry=water.geometry,index=geometry.index.array,positions=geometry.attributes.position;
         const kept=[],q=new T.Vector3();
         for(let k=0;k<index.length;k+=3){q.set(0,0,0);for(let j=0;j<3;j++)q.add(new T.Vector3().fromBufferAttribute(positions,index[k+j]));q.multiplyScalar(1/3).sub(centre);if(Math.abs(q.dot(direction))>.36||q.clone().cross(direction).length()>.12)kept.push(index[k],index[k+1],index[k+2]);}
@@ -86,7 +81,6 @@ export function mountPlant(canvas, onAttack) {
     const g=component(parent,id,name,x,z);g.userData.radius=r;g.userData.lidTop=.64+h;g.userData.lampMount=[0,.95+h,0];
     cyl(g,0,.45,0,r+.12,.2,palette.steel);cyl(g,0,.55+h/2,0,r,h);cyl(g,0,.55+h,0,r+.06,.18,palette.lid);
     cyl(g,0,.73+h,0,.43,.18,palette.steel);cyl(g,0,.88+h,0,.38,.14,palette.lid);
-    // Tank bands and a closed level indicator lie on the vessel surface.
     for(const y of [1,h-.3]){const ring=new T.Mesh(new T.TorusGeometry(r+.015,.025,6,48),new T.MeshStandardMaterial({color:palette.steel}));ring.rotation.x=Math.PI/2;ring.position.y=y;g.add(ring);}
     const gaugeHeight=Math.min(2.5,h*.65),gaugeY=.55+h*.5;box(g,r*.65,gaugeY,r*.77,.15,gaugeHeight,.12,palette.dark);const gauge=box(g,r*.65,gaugeY-.08,r*.77+.08,.08,gaugeHeight*.68,.06,palette.water);Object.assign(gauge.userData,{levelGauge:true,levelBottom:gaugeY-.08-gaugeHeight*.34,levelHalf:gaugeHeight*.34});
     for(let i=0;i<8;i++){const a=i*Math.PI/4;cyl(g,Math.cos(a)*(r-.17),.68+h,Math.sin(a)*(r-.17),.055,.08,palette.dark);}
@@ -119,8 +113,6 @@ export function mountPlant(canvas, onAttack) {
   for(const side of [-1,1]){pipe(uv,[[0,1.5,side*.3],[0,1.5,side*.9]]);pipe(uv,[[side*1.2,1.5,0],[side*1.6,1.5,0],[side*1.6,2.8,0],[side*1.2,2.8,0]]);}
   const ro=components.find(c=>c.userData.id==='RO');
   for(let j=0;j<2;j++){const y=2+j*1.5,z=j? -2:2;pipe(ro,[[2.7,y,0],[3,y,0],[3,y,z],[-3,y,z],[-3,y+1.5,z],[-3,y+1.5,0],[-2.7,y+1.5,0]]);}
-  // Real parts from the reference: motor fins, rack saddles, door hinges,
-  // cable glands, tank lifting eyes, metering heads and mounted instruments.
   function ring(p,x,y,z,r,t=.035,axis='y'){
     const m=mesh(p,new T.TorusGeometry(r,t,8,32),palette.steel,false);
     m.position.set(x,y,z);if(axis==='y')m.rotation.x=Math.PI/2;if(axis==='x')m.rotation.y=Math.PI/2;return m;
@@ -136,7 +128,6 @@ export function mountPlant(canvas, onAttack) {
   for(const c of components){const id=c.userData.id;
     if(c.userData.radius){const r=c.userData.radius,h=c.userData.lidTop;
       for(const x of [-r*.65,r*.65]){box(c,x,h+.02,0,.26,.08,.16,palette.steel);ring(c,x,h+.14,0,.12,.03,'z');}
-      // A graduated sight glass remains on the vessel, with a blue liquid level.
       const gauge=c.children.find(o=>o.userData.levelGauge);if(gauge)for(let j=0;j<9;j++)box(c,r*.65+.13,gauge.userData.levelBottom+j*gauge.userData.levelHalf*.25,r*.77+.06,.12,.025,.045,palette.steel);
       c.children.filter(o=>o.userData.levelGauge).forEach(o=>{o.material.color.set(0x0070f3);o.userData.baseColor=o.material.color.clone();});
       if(id.startsWith('dosing')){cyl(c,.3,3.6,.25,.22,.35,palette.steel,'z');box(c,.3,3.6,.46,.26,.22,.07,palette.lid);c.userData.lampMount=[0,3.85,0];}
@@ -169,7 +160,6 @@ export function mountPlant(canvas, onAttack) {
     const local=outer-world[index],inner=side*halfWidth;
     cyl(c,axis==='x'?(inner+local)/2:0,y,axis==='z'?(inner+local)/2:0,.12,Math.abs(local-inner),palette.pipe,axis);
     cyl(c,axis==='x'?local-side*.07:0,y,axis==='z'?local-side*.07:0,.25,.14,palette.steel,axis);
-    // Bolts surround the flange bore. The valve spindle is seated on the nozzle.
     for(let j=0;j<6;j++){const a=j*Math.PI/3,rad=.195;
       cyl(c,axis==='x'?local:Math.cos(a)*rad,y+Math.sin(a)*rad,axis==='z'?local:Math.cos(a)*rad,.035,.045,palette.dark,axis);
     }
@@ -194,7 +184,6 @@ export function mountPlant(canvas, onAttack) {
   if(audit.terminalErrors||audit.equipmentCollisions)throw Error(`Pipe audit failed: ${JSON.stringify(audit)}`);
   for(const {points,from,to} of routes){
     pipe(root,points,.105,palette.pipe,[from.split('.')[0],to.split('.')[0]]);
-    // Supports meet the actual floor and stop below the pipe's lower surface.
     for(let i=1;i<points.length;i++){
       const a=points[i-1],b=points[i];if(a[1]!==b[1]||Math.hypot(a[0]-b[0],a[2]-b[2])<3)continue;
       const x=(a[0]+b[0])/2,z=(a[2]+b[2])/2;
@@ -207,7 +196,6 @@ export function mountPlant(canvas, onAttack) {
       box(root,x,a[1]-.135,z,.25,.06,.25,palette.steel);
     }
   }
-  // A small plate is part of each skid. It identifies stages without floating labels.
   for(const [id,p] of stages){const label=document.createElement('canvas');label.width=128;label.height=64;const ctx=label.getContext('2d');ctx.fillStyle='#ece9e2';ctx.fillRect(0,0,128,64);ctx.fillStyle='#69655e';ctx.font='28px monospace';ctx.textAlign='center';ctx.fillText(id,64,42);const plate=new T.Mesh(new T.PlaneGeometry(1.6,.8),new T.MeshBasicMaterial({map:new T.CanvasTexture(label)}));plate.rotation.x=-Math.PI/2;plate.position.set(4.3,.405,3.8);p.add(plate);}
   const vapourCanvas=document.createElement('canvas');vapourCanvas.width=64;vapourCanvas.height=64;
   const context=vapourCanvas.getContext('2d'),gradient=context.createRadialGradient(32,32,0,32,32,32);
@@ -215,7 +203,6 @@ export function mountPlant(canvas, onAttack) {
   const vapourTexture=new T.CanvasTexture(vapourCanvas);
   for(const c of components){const bounds=new T.Box3().setFromObject(c),centre=bounds.getCenter(new T.Vector3()),cloud=new T.Group();cloud.position.set(centre.x,bounds.max.y+.12,centre.z);root.add(cloud);
     const particles=[];for(let i=0;i<8;i++){const sprite=new T.Sprite(new T.SpriteMaterial({map:vapourTexture,color:0xb9b1a9,transparent:true,opacity:0,depthWrite:false}));sprite.raycast=()=>{};cloud.add(sprite);particles.push(sprite);}
-    // A mounted status lamp makes each component state visible from any orbit.
     const id=c.userData.id;
     const mount=c.userData.lampMount??(id.startsWith('PLC')?[0,4.55,0]:/^P\d/.test(id)?[0,2.06,-.65]:id==='RO'?[2.7,6.16,1.4]:id==='UF'?[1.8,6.36,1.2]:id==='UV'?[1,4.06,.9]:id==='cartridge'?[0,3.685,0]:[0,1.76,0]);
     const local=new T.Vector3(...mount);
@@ -227,7 +214,6 @@ export function mountPlant(canvas, onAttack) {
     cyl(c,local.x,local.y+.52,local.z,.18,.05,palette.dark);
     effects.push({id:c.userData.id,cloud,particles,lamp,level:0});
   }
-  // Test real lamp/host contact, using the same meshes rendered by Three.js.
   root.updateMatrixWorld(true);
   audit.lampMounts=components.length;audit.lampMountErrors=[];
   for(const c of components){const origin=c.localToWorld(new T.Vector3(...c.userData.lampAnchor));origin.y+=.001;const ray=new T.Raycaster(origin,new T.Vector3(0,-1,0),0,.003);if(!ray.intersectObjects(c.userData.mountHosts,false).length)audit.lampMountErrors.push(c.userData.id);delete c.userData.mountHosts;}
@@ -257,7 +243,6 @@ export function mountPlant(canvas, onAttack) {
   }
   function setState(id,state){if(state==='stopped')active.delete(id);else if(active.has(id)){const info=active.get(id);info.state=state;if(state==='resolved')info.until=performance.now()+1100;}}
   function resize(){const {width,height}=canvas.getBoundingClientRect();renderer.setSize(width,height,false);
-    // Keep the current model scale, centred in the full viewport behind the log.
     const reserve=Math.min(height*.38,216),available=Math.max(160,height-reserve),aspect=width/height;
     const halfWidth=Math.max(30,15.1*width/available),halfHeight=halfWidth/aspect;
     camera.left=-halfWidth;camera.right=halfWidth;camera.top=halfHeight;camera.bottom=-halfHeight;camera.updateProjectionMatrix();}
@@ -274,8 +259,7 @@ export function mountPlant(canvas, onAttack) {
       const pulse=reduced.matches?.45:recovering?.35+.3*Math.sin(t*2.5)**2:.14+.4*wave;color.copy(info?.state==='resolved'?statusColors.resolved:info?.state==='repairing'?statusColors.detected:statusColors.attack);
       c.traverse(o=>{if(o.isLineSegments&&o.parent?.isMesh&&!o.parent.userData.fluid){o.userData.baseColor ??= o.material.color.clone();o.userData.edgeInk=reduced.matches?(selected?1:0):(o.userData.edgeInk??0)+((selected?1:0)-(o.userData.edgeInk??0))*(1-Math.exp(-dt*8));o.userData.edgeTint??=color.clone();if(selected)o.userData.edgeTint.copy(color);o.material.color.copy(o.userData.baseColor).lerp(o.userData.edgeTint,o.userData.edgeInk);o.material.opacity=.6+.4*o.userData.edgeInk;return;}
         if(o.isMesh&&o.material.emissive&&!o.userData.statusLamp&&!o.userData.fluid&&!o.userData.fluidShell){o.userData.baseColor ??= o.material.color.clone();const target=selected?(recovering?.14:.1)+pulse*.18:0;o.userData.attackInk=reduced.matches?target:(o.userData.attackInk??0)+(target-(o.userData.attackInk??0))*(1-Math.exp(-dt*8));o.userData.attackTint??=color.clone();if(selected)o.userData.attackTint.lerp(color,reduced.matches?1:1-Math.exp(-dt*18));o.material.color.copy(o.userData.baseColor).lerp(o.userData.attackTint,o.userData.attackInk);o.material.emissive.copy(o.userData.attackTint);o.material.emissiveIntensity=selected?pulse*.06:c===hovered?.04:0;}});
-      c.children.filter(o=>o.userData.levelGauge).forEach(gauge=>{const scale=selected&&!recovering&&!reduced.matches?(variant===0?.7+.3*Math.sin(t*1.6):variant===1?.8+.3*Math.sin(t*.7):.8+.25*Math.sin(t*3)):1;gauge.scale.y+=(scale-gauge.scale.y)*(reduced.matches?1:1-Math.exp(-dt*5));gauge.position.y=gauge.userData.levelBottom+gauge.userData.levelHalf*gauge.scale.y;});
-      // A failed control signal flickers in its display; tanks and filters vary their pressure pulse.
+      c.children.filter(o=>o.userData.levelGauge).forEach(gauge=>{const scale=selected&&!recovering&&!reduced.matches?(variant===0?.7+.3*Math.sin(t*1.6):variant===1?.8+.3*Math.sin(t*.7):.8+.25*Math.sin(t*3)):Math.max(.04,live?.levels[c.userData.id]??1);gauge.scale.y+=(scale-gauge.scale.y)*(reduced.matches?1:1-Math.exp(-dt*5));gauge.position.y=gauge.userData.levelBottom+gauge.userData.levelHalf*gauge.scale.y;});
       if(c.userData.id.startsWith('PLC'))c.children.forEach(o=>{if(o.isMesh&&o.position.z>.45&&o.material.emissive&&selected&&!recovering)o.material.emissiveIntensity=reduced.matches?.15:.12+.5*Math.sin(t*(variant+3)*3)**8;});
     }
     for(const effect of effects){const info=active.get(effect.id),recovering=info?.state==='repairing'||info?.state==='resolved',target=info&&!recovering&&['UF','RO','cartridge'].includes(effect.id)&&info.variant===2?1:0;effect.level=reduced.matches?0:effect.level+(target-effect.level)*(1-Math.exp(-dt*(target?2.5:4)));effect.cloud.visible=effect.level>.005;
@@ -285,17 +269,16 @@ export function mountPlant(canvas, onAttack) {
       effect.lamp.material.emissiveIntensity=info?(reduced.matches?.2:recovering?.25+.2*Math.sin(t*3)**2:.35):0;
       effect.particles.forEach((sprite,i)=>{const pace=info?.variant===1?.14:info?.variant===2?.32:.23;const phase=(t*pace+i/8)%1,spread=.2+phase*.7;sprite.position.set(Math.sin(i*2.4+t*.25)*spread,phase*(info?.variant===1?2.2:3.1),Math.cos(i*1.8+t*.2)*spread);const size=.4+phase*1.5;sprite.scale.set(size,size,1);sprite.material.opacity=effect.level*Math.sin(Math.PI*phase)**2*(info?.variant===2?.4:.3);});
     }
-    for(const f of flows){const speed=flowSpeed(f.owners.map(id=>active.get(id)),t);f.speed+=(speed-f.speed)*(1-Math.exp(-dt*3));if(!reduced.matches)f.distance+=dt*f.speed;f.uniform.value=f.distance;if(f.rotor&&!reduced.matches)f.rotor.rotation.y=f.distance*2;}
+    for(const f of flows){const speed=f.owners.some(stopped)?0:flowSpeed(f.owners.map(id=>active.get(id)),t);f.speed+=(speed-f.speed)*(1-Math.exp(-dt*3));if(!reduced.matches)f.distance+=dt*f.speed;f.uniform.value=f.distance;if(f.rotor&&!reduced.matches)f.rotor.rotation.y=f.distance*2;}
     for(const item of instruments){const info=active.get(item.id),bad=info&&info.state!=='repairing'&&info.state!=='resolved';
       const target=bad&&!reduced.matches?(info.variant===1?1.45:info.variant===2?.4+Math.sin(t*3)*.65:-.65):.65;
       if(item.needle)item.needle.rotation.z+=(target-item.needle.rotation.z)*(reduced.matches?1:1-Math.exp(-dt*5));
       if(item.handle){const angle=bad&&!reduced.matches?(info.variant===1?Math.PI/2:info.variant===2?Math.PI/4*(1+Math.sin(t*2)):0):0;item.handle.rotation.y+=(angle-item.handle.rotation.y)*(reduced.matches?1:1-Math.exp(-dt*4));}
     }
-    for(const rotor of rotors){const info=active.get(rotor.id),attacked=info&&info.state!=='repairing'&&info.state!=='resolved';const speed=attacked?(info.variant===1?0:info.variant===2?4*Math.max(0,Math.sin(t*2)):8):2;rotor.speed=(rotor.speed??2)+(speed-(rotor.speed??2))*(1-Math.exp(-dt*4));if(!reduced.matches)rotor.object.rotation.z+=dt*rotor.speed;}
+    for(const rotor of rotors){const info=active.get(rotor.id),attacked=info&&info.state!=='repairing'&&info.state!=='resolved';const speed=attacked?(info.variant===1?0:info.variant===2?4*Math.max(0,Math.sin(t*2)):8):stopped(rotor.id)?0:2;rotor.speed=(rotor.speed??2)+(speed-(rotor.speed??2))*(1-Math.exp(-dt*4));if(!reduced.matches)rotor.object.rotation.z+=dt*rotor.speed;}
     renderer.render(scene,camera);
   }
   renderer.setAnimationLoop(render);resize();
-  // Expose identifiers and projected centres for repeatable interaction checks.
   const project=c=>{const v=new T.Vector3();new T.Box3().setFromObject(c).getCenter(v);v.project(camera);return {id:c.userData.id,stage:c.userData.stage,x:(v.x+1)/2*canvas.clientWidth,y:(1-v.y)/2*canvas.clientHeight};};
-  return {select,setState,setMonitoring:phase=>{monitoring=phase;if(phase==='normal')lastHealthy=true;else if(phase!=='monitoring')lastHealthy=false;},monitoring:()=>monitoring,setSuspicion:(stage,on)=>on?suspicions.add(stage):suspicions.delete(stage),suspicions:()=>[...suspicions],components:()=>components.map(project),renderer,scene,camera,controls,audit,ports,routes,flowCount:flows.length,flowState:()=>flows.map(f=>({owners:f.owners,distance:f.distance,speed:f.speed})),flowLengths:flows.map(f=>f.length),states:()=>Object.fromEntries([...active].map(([id,info])=>[id,{...info}]))};
+  return {setLive:value=>{live=value;},select,setState,setMonitoring:phase=>{monitoring=phase;if(phase==='normal')lastHealthy=true;else if(phase!=='monitoring')lastHealthy=false;},monitoring:()=>monitoring,setSuspicion:(stage,on)=>on?suspicions.add(stage):suspicions.delete(stage),suspicions:()=>[...suspicions],components:()=>components.map(project),renderer,scene,camera,controls,audit,ports,routes,flowCount:flows.length,flowState:()=>flows.map(f=>({owners:f.owners,distance:f.distance,speed:f.speed})),flowLengths:flows.map(f=>f.length),states:()=>Object.fromEntries([...active].map(([id,info])=>[id,{...info}]))};
 }

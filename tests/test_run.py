@@ -17,7 +17,6 @@ def fake_split(dataset, **_):
 
 
 def wide_split(dataset, **_):
-    """18 sensors over 6 stages (GDN's default top-k is 15); attack on stage 3."""
     rng = np.random.default_rng(0)
     cols = [f"FIT{s}0{i}" for s in range(1, 7) for i in range(1, 4)]
     t = np.arange(900)[:, None]
@@ -54,9 +53,8 @@ def test_run_gdn_stage_localisation_and_rescore(tmp_path, monkeypatch):
                         "stage_fw_two_scale", "stage_fw_two_scale_persist"}
     assert {"two_scale", "two_scale_persist", "stage_fw_two_scale_persist"} <= set(out["metrics"])
     ev = loc["stage_fw"]["events"][0]
-    assert ev["detected"] and ev["onset"] == 3     # the attacked stage is named first
+    assert ev["detected"] and ev["onset"] == 3
 
-    # re-score the saved model with rolling normalisation, no retraining
     run.main(["--dataset", "swat", "--model", "gdn", "--seed", "0", "--reuse", "--reuse-tag", "",
               "--tag", "_rolling", "--norm-stats", "rolling", "--norm-window", "50"])
     out2 = json.loads((tmp_path / "swat_gdn_rolling_s0.json").read_text())

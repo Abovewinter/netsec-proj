@@ -9,11 +9,10 @@
 # 3. Every run also scores the two-timescale alarm (rolling score OR operating envelope);
 #    scripts/boiling_frog.py then tests all three alarms against slow synthetic tank ramps.
 set -uo pipefail
-# venv python: Linux/macOS layout, else Windows (Git Bash) layout
 PY=.venv/bin/python
 [[ -x $PY ]] || PY=.venv/Scripts/python.exe
 
-score() {  # score <dataset> <seed> <tag> [extra args...]
+score() {
   local ds=$1 seed=$2 tag=$3; shift 3
   if [[ -f models/${ds}_gdn_s${seed}.pkl ]]; then
     $PY -m swatad.run --dataset "$ds" --model gdn --seed "$seed" --reuse --reuse-tag "" ${tag:+--tag "$tag"} "$@" \
@@ -25,9 +24,9 @@ score() {  # score <dataset> <seed> <tag> [extra args...]
 }
 
 for seed in 0 1 2; do
-  score swat $seed ""                               # baseline GDN, re-scored with the new stage logic
-  score swat $seed _teststats --norm-stats test     # official (non-deployable) normalisation
-  score swat $seed _rolling --norm-stats rolling    # ours: causal, drift-adaptive
+  score swat $seed ""
+  score swat $seed _teststats --norm-stats test
+  score swat $seed _rolling --norm-stats rolling
   [[ -f data/processed/wadi_test.parquet ]] && score wadi $seed _rolling --norm-stats rolling
 done
 $PY scripts/boiling_frog.py || echo "FAILED boiling_frog"   # slow-ramp attack vs fixed / rolling / two-timescale

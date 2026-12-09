@@ -133,3 +133,8 @@ test('log metadata links an attack through repair and separates a later attack o
  assert.deepEqual(linked.slice(0,3).map(e=>e[2].attackIds),[['attack-1'],['attack-1'],['attack-1']]);
  assert.deepEqual(linked.slice(3).map(e=>e[2].attackIds),[['attack-2'],['attack-2']]);controller.dispose();
 });
+test('a detection log row reports how long the detector took when it says so',async()=>{
+ const events=[];const {controller}=setup({onEvent:(kind,text)=>events.push([kind,text]),detect:async input=>({targetResults:input.targets.map(t=>({...t,stage:'P1',detected:true,detectedAfter:t.componentId==='T101'?40:undefined}))})});
+ await controller.toggle(target('T101'));await controller.toggle(target('P101'));
+ assert.deepEqual(events.filter(([kind])=>kind==='detected').map(([,text])=>text),['T101 · detected 40 s in · repair started','P101 · repair started']);controller.dispose();
+});

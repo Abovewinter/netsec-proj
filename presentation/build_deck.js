@@ -8,16 +8,16 @@ const THEME = {
   headFontFace: "Cambria",
   bodyFontFace: "Calibri",
   colors: {
-    dk1: "142228",   // ink
+    dk1: "142228",
     lt1: "FFFFFF",
-    dk2: "0B3C47",   // deep water
-    lt2: "EAF2F4",   // pale water
-    accent1: "0B6E83", // teal
-    accent2: "C2410C", // alarm
-    accent3: "9A7400", // planned / amber
-    accent4: "2F7D4F", // ok
-    accent5: "56676E", // slate muted
-    accent6: "9CC7D1", // light teal
+    dk2: "0B3C47",
+    lt2: "EAF2F4",
+    accent1: "0B6E83",
+    accent2: "C2410C",
+    accent3: "9A7400",
+    accent4: "2F7D4F",
+    accent5: "56676E",
+    accent6: "9CC7D1",
     hlink: "0B6E83",
     folHlink: "56676E",
   },
@@ -25,7 +25,7 @@ const THEME = {
 const HEX = THEME.colors;
 
 const pres = new pptxgen();
-pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
+pres.layout = "LAYOUT_WIDE";
 pres.title = "SWaT Attack Detection: Interim Presentation";
 pres.subject = "50.020 Network Security project";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
@@ -33,7 +33,6 @@ const C = pres.SchemeColor;
 
 const W = 13.333, H = 7.5, MX = 0.6;
 
-// ---------- Layouts ----------
 pres.defineSlideMaster({
   title: "TITLE_DARK",
   background: { color: C.text2 },
@@ -72,7 +71,6 @@ function pill(slide, x, y, text, kind) {
   const fill = { done: C.accent1, rejected: C.accent2, planned: C.accent3 }[kind];
   slide.addText(text, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x, y, w: 1.3, h: 0.32, fontSize: 11, bold: true, color: C.background1, fill: { color: fill }, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: nm("pill") });
 }
-// Motif: stage chip "P1".."P6" tiles, a teal rounded square with the stage number.
 function stageStrip(slide, x, y, w, onDark) {
   const stages = [["P1", "Raw water"], ["P2", "Chemical dosing"], ["P3", "Ultrafiltration"], ["P4", "Dechlorination"], ["P5", "Reverse osmosis"], ["P6", "Permeate / backwash"]];
   const gap = 0.15, cw = (w - gap * 5) / 6;
@@ -95,7 +93,6 @@ function bullets(items, opts = {}) {
 const TBL_HEAD = (t) => ({ text: t, options: { bold: true, fontSize: 12, color: C.background1, fill: { color: C.text2 } } });
 const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
 
-// ---------- 1. Title ----------
 {
   ensureSection("Introduction");
   const s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Introduction" });
@@ -106,7 +103,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   s.addNotes("Project: ML-based attack detection on the iTrust SWaT testbed. This interim covers design, implementation plan and demo plan. No results yet; anything numeric is a dataset fact or a published value.");
 }
 
-// ---------- 2. Problem ----------
 {
   const s = contentSlide("Introduction", "Problem", "Spoofed sensors and forced actuators");
   s.addText(bullets([
@@ -115,7 +111,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
     [{ text: "Paradigm: ", bold: true }, { text: "semi-supervised. Train on normal operation only; labels are used only to evaluate" }],
   ], { space: 14 }), { x: MX, y: 1.6, w: 6.4, h: 4.6, fontSize: 16, color: C.text1, valign: "top", isTextBox: true, objectName: nm("body") });
 
-  // Right: attack categories (SWaT 2015 taxonomy) as a 2x2 grid
   const gx = 7.5, gy = 1.75, cw = 2.55, ch = 1.85, g = 0.25;
   const cats = [["SSSP", "Single stage, single point"], ["SSMP", "Single stage, multi point"], ["MSSP", "Multi stage, single point"], ["MSMP", "Multi stage, multi point"]];
   cats.forEach(([k, d], i) => {
@@ -128,7 +123,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   s.addNotes("The SWaT attacks are process-level: they change values, not traffic volume. That shapes the choice to detect from process data.");
 }
 
-// ---------- 3. Dataset choice ----------
 {
   const s = contentSlide("Data", "Dataset choice", "Why SWaT, with WADI as the transfer target");
   const cards = [
@@ -147,7 +141,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   s.addNotes("EPIC: Ahmed & Kandasamy 2021. IoT: Aung et al., ICSS 2020. Both rejected for the same reason: no clean normal-vs-attack ground truth.");
 }
 
-// ---------- 4. Data facts ----------
 {
   const s = contentSlide("Data", "The data", "The data at a glance");
   const stats = [["495,000", "SWaT train rows, 7 days"], ["449,919", "SWaT test rows (4 days)"], ["51", "SWaT signals"], ["12.1%", "SWaT test rows under attack"]];
@@ -171,7 +164,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   s.addNotes("SWaT normal v1 removes 30 minutes of tank drain from v0. WADI 2019 has labels in the file (-1 = attack).");
 }
 
-// ---------- 5. Related work ----------
 {
   const s = contentSlide("Background", "Related work", "What we reproduce and build on");
   const rows = [
@@ -186,7 +178,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   s.addTable(rows, { x: MX, y: 1.6, w: W - 2 * MX, colW: [3.6, 5.6, 2.933], fontSize: 13, color: C.text1, border: TBL_BORDER, rowH: 0.62, valign: "middle", objectName: nm("table") });
 }
 
-// ---------- 5b. Why GDN ----------
 {
   const s = contentSlide("Background", "Method choice", "Why GDN is our main reproduction");
   const reasons = [
@@ -213,7 +204,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   ].join("\n"));
 }
 
-// ---------- 6. Network / fusion check ----------
 {
   const s = contentSlide("Background", "Network data", "Why we detect from process data");
   const items = [
@@ -237,7 +227,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   s.addNotes("Literature search was three web searches and four sources read; paywalled work may exist. Check Google Scholar before claiming novelty for fusion.");
 }
 
-// ---------- 7. Pipeline ----------
 {
   const s = contentSlide("Design", "System design", "One pipeline, four interchangeable detectors");
   const box = (x, y, w, h, title, sub, kind) => {
@@ -264,7 +253,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
     box(x, y2, bw2, bh, t, d, i === 2 ? "alarm" : null);
     if (i > 0) arrow(x, y2 + bh / 2, x - gap2, y2 + bh / 2);
   });
-  // down arrow from Score to Threshold
   const sx = MX + 4 * (bw + gap) + bw / 2;
   const tx = MX + 3 * (bw2 + gap2) + bw2 / 2;
   arrow(sx, y1 + bh, sx, y2 - 0.02);
@@ -272,7 +260,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   void tx;
 }
 
-// ---------- 8. Models ----------
 {
   const s = contentSlide("Design", "Models", "Baselines and published deep models");
   const rows = [
@@ -283,7 +270,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
     ["gdn", "Deng & Hooi 2021", "Max over sensors of robust-normalised forecast error, 3-step average", "Window 5; embed 64/128; top-k 15/30 (SWaT/WADI); 50 epochs, patience 10"],
   ];
   s.addTable(rows, { x: MX, y: 1.6, w: 8.6, colW: [1.0, 1.9, 2.9, 2.8], fontSize: 13, color: C.text1, border: TBL_BORDER, rowH: 0.7, valign: "middle", objectName: nm("table") });
-  // Published targets
   const px = 9.6;
   s.addText("PUBLISHED GDN TARGETS", { x: px, y: 1.6, w: W - MX - px, h: 0.3, fontSize: 11, bold: true, color: C.accent1, charSpacing: 2, margin: 0, isTextBox: true, objectName: nm("label") });
   [["0.81", "SWaT F1 (P 99.35, R 68.12)"], ["0.57", "WADI F1, 2017 release (P 97.50, R 40.19)"]].forEach(([v, l], i) => {
@@ -294,10 +280,8 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   s.addText("Our one deliberate change to GDN: normalise errors with validation median and IQR. The official code uses test-set statistics.", { x: MX, y: 5.45, w: 8.6, h: 0.6, fontSize: 13, italic: true, color: C.accent5, margin: 0, valign: "top", isTextBox: true, objectName: nm("caption") });
 }
 
-// ---------- 9. Evaluation ----------
 {
   const s = contentSlide("Evaluation", "Evaluation protocol", "Point-adjust inflates detection scores");
-  // PA grid
   const labels = [0, 0, 1, 1, 1, 0, 0, 1, 1, 0];
   const pred = [0, 0, 0, 1, 0, 0, 1, 0, 0, 0];
   const pa = [0, 0, 1, 1, 1, 0, 1, 0, 0, 0];
@@ -318,7 +302,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
     "Event recall 1/2: attack 2 is missed entirely",
   ], { space: 4 }), { x: MX, y: 4.0, w: 6.0, h: 1.3, fontSize: 14, color: C.text1, valign: "top", isTextBox: true, objectName: nm("pa-notes") });
 
-  // Matrix
   const rows = [
     [TBL_HEAD("Threshold rule"), TBL_HEAD("Labels"), TBL_HEAD("Reported metrics")],
     ["best_f1 (oracle, most papers)", "Yes", "Point P/R/F1, point-adjust F1, event P/R, composite F1, time to detect"],
@@ -330,7 +313,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   s.addNotes("This is the unit-test example from the implementation plan: ten 10-second steps, two attacks. All cells in the reporting matrix are planned; nothing measured yet.");
 }
 
-// ---------- 10. Original contributions ----------
 {
   const s = contentSlide("Contribution", "Original modifications", "Two stretch goals beyond the reproduction");
   const pw = (W - 2 * MX - 0.35) / 2, py = 1.55, ph = 5.15;
@@ -343,7 +325,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
     s.addText(sub, { x: x + 0.3, y: py + 0.9, w: pw - 0.6, h: 0.45, fontSize: 14, color: C.accent5, valign: "top", margin: 0, isTextBox: true, objectName: nm("card-d") });
   };
 
-  // Left: threshold rule x counting rule matrix
   const lx = MX;
   panel(lx, 1, "Rigorous re-evaluation", "Do published scores survive a label-free threshold and strict counting?");
   const rhw = 1.55, cg = 0.15, cx0 = lx + 0.3 + rhw + cg, cw = (pw - 0.6 - rhw - cg - cg) / 2, chh = 1.1, ry0 = py + 2.0;
@@ -363,7 +344,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   });
   s.addText("Every model is reported in every cell. The gap from top left to bottom right is the finding.", { x: lx + 0.3, y: ry0 + 2 * chh + cg + 0.2, w: pw - 0.6, h: 0.5, fontSize: 12, italic: true, color: C.accent5, valign: "top", margin: 0, isTextBox: true, objectName: nm("caption") });
 
-  // Right: global alarm vs per-stage alarm flow
   const rx = MX + pw + 0.35, ix = rx + 0.3, iw = pw - 0.6;
   panel(rx, 2, "Plant-aware alarms", "Measure the change in false alarms and in time to detect");
   s.addText("GDN: one global alarm", { x: ix, y: py + 1.45, w: iw, h: 0.35, fontSize: 13, bold: true, color: C.text1, margin: 0, isTextBox: true, objectName: nm("flow-l") });
@@ -400,18 +380,14 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   ].join("\n"));
 }
 
-// ---------- 11. Demo plan ----------
 {
   const s = contentSlide("Demo", "Demo plan", "Replay the attack days, watch alarms fire");
-  // Wireframe frame
   const fx = MX, fy = 1.6, fw = 7.6, fh = 4.6;
   s.addShape(pres.shapes.RECTANGLE, { x: fx, y: fy, w: fw, h: fh, fill: { color: C.background2 }, line: { color: C.accent6, width: 1 }, objectName: nm("frame") });
-  // Score trace panel
   s.addShape(pres.shapes.RECTANGLE, { x: fx + 0.25, y: fy + 0.25, w: fw - 0.5, h: 1.9, fill: { color: C.background1 }, line: { color: C.accent6, width: 0.75 }, objectName: nm("panel") });
   [[1.4, 0.5], [3.6, 0.35], [5.4, 0.7]].forEach(([ox, ww]) => s.addShape(pres.shapes.RECTANGLE, { x: fx + 0.25 + ox, y: fy + 0.3, w: ww, h: 1.8, fill: { color: C.accent2, transparency: 80 }, line: { color: C.accent2, width: 0, transparency: 100 }, objectName: nm("shade") }));
   s.addShape(pres.shapes.LINE, { x: fx + 0.35, y: fy + 0.85, w: fw - 0.7, h: 0, line: { color: C.accent3, width: 1.25, dashType: "dash" }, objectName: nm("thr") });
   s.addText("Anomaly score over time · attack windows shaded · threshold dashed", { x: fx + 0.4, y: fy + 1.75, w: fw - 0.8, h: 0.3, fontSize: 11, color: C.accent5, margin: 0, isTextBox: true, objectName: nm("panel-l") });
-  // Stage heatmap panel
   const hx = fx + 0.25, hy = fy + 2.35, hw = 4.4, hh = 2.0;
   s.addShape(pres.shapes.RECTANGLE, { x: hx, y: hy, w: hw, h: hh, fill: { color: C.background1 }, line: { color: C.accent6, width: 0.75 }, objectName: nm("panel") });
   for (let r = 0; r < 6; r++) {
@@ -419,7 +395,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
     s.addShape(pres.shapes.RECTANGLE, { x: hx + 0.55, y: hy + 0.14 + r * 0.24, w: hw - 0.75, h: 0.18, fill: { color: C.background2 }, line: { color: C.accent6, width: 0.5 }, objectName: nm("hm-row") });
   }
   s.addText("Stage alarm panel P1–P6", { x: hx + 0.1, y: hy + hh - 0.4, w: hw - 0.2, h: 0.3, fontSize: 11, color: C.accent5, margin: 0, isTextBox: true, objectName: nm("panel-l") });
-  // Metric bars panel
   const bx = hx + hw + 0.2, bw = fw - 0.25 - (bx - fx) - 0.0 - 0.25;
   s.addShape(pres.shapes.RECTANGLE, { x: bx, y: hy, w: bw, h: hh, fill: { color: C.background1 }, line: { color: C.accent6, width: 0.75 }, objectName: nm("panel") });
   s.addText("PA vs point-wise vs composite F1 per model", { x: bx + 0.1, y: hy + hh - 0.6, w: bw - 0.2, h: 0.5, fontSize: 11, color: C.accent5, margin: 0, valign: "top", isTextBox: true, objectName: nm("panel-l") });
@@ -433,7 +408,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   ], { space: 12 }), { x: 8.6, y: 1.6, w: W - MX - 8.6, h: 4.6, fontSize: 14, color: C.text1, valign: "top", isTextBox: true, objectName: nm("body") });
 }
 
-// ---------- 12. Timeline ----------
 {
   const s = contentSlide("Plan", "Timeline", "Six weeks from data to demo");
   const weeks = [
@@ -455,7 +429,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   pill(s, MX + cw / 2 - 0.65, 5.35, "in progress", "done");
 }
 
-// ---------- 13. Risks ----------
 {
   const s = contentSlide("Plan", "Risks", "Risks and mitigations");
   const rows = [
@@ -469,7 +442,6 @@ const TBL_BORDER = { type: "solid", pt: 0.75, color: HEX.accent6 };
   s.addTable(rows, { x: MX, y: 1.6, w: W - 2 * MX, colW: [4.0, 8.133], fontSize: 14, color: C.text1, border: TBL_BORDER, rowH: 0.72, valign: "middle", objectName: nm("table") });
 }
 
-// ---------- 14. Glossary ----------
 const GLOSSARY = [
   ["Plant and data", [
     ["SWaT", "Secure Water Treatment: iTrust's six-stage treatment testbed at SUTD. Its Dec 2015 dataset is our main benchmark"],

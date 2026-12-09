@@ -1,8 +1,3 @@
-"""USAD: UnSupervised Anomaly Detection on multivariate time series.
-
-Audibert et al., KDD 2020. One encoder, two decoders trained adversarially;
-the score mixes plain and adversarial reconstruction error.
-"""
 import numpy as np
 import torch
 from torch import nn

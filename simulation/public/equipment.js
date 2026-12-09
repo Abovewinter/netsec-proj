@@ -1,4 +1,3 @@
-// Physical target identifiers are separate from the detector's signal-column names.
 export const EQUIPMENT = [
  ...Array.from({length:6},(_,i)=>['PLC'+(i+1),'P'+(i+1)]),
  ['T101','P1'],['P101','P1'],['dosing-0','P2'],['dosing-1','P2'],['dosing-2','P2'],['mixer','P2'],

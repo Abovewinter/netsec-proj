@@ -10,7 +10,7 @@ def test_stage_of():
     assert stage_of("P602") == 6
     assert stage_of("2B_AIT_001_PV") == 2
     assert stage_of("1_P_001_STATUS") == 1
-    assert stage_of("LEAK_DIFF_PRESSURE") == 0   # plant-wide WADI tag
+    assert stage_of("LEAK_DIFF_PRESSURE") == 0
 
 
 def test_k_of_n():
@@ -21,7 +21,7 @@ def test_stage_alarms_localise():
     rng = np.random.default_rng(0)
     val = rng.random((1000, 4))
     test = rng.random((50, 4))
-    test[20, 2] = 10.0                     # AIT301 -> stage 3
+    test[20, 2] = 10.0
     th = stage_thresholds(val, COLS, q=0.999)
     assert sorted(th) == [1, 3, 6]
     alarms, stages = stage_alarms(test, COLS, th)
@@ -35,13 +35,13 @@ def test_stage_thresholds_fw_keeps_global_alarm_budget():
     from swatad.alarms import stage_thresholds_fw
     rng = np.random.default_rng(1)
     val = rng.standard_normal((20000, 4))
-    cols = ["FIT101", "LIT201", "AIT301", "P602"]          # 4 stages
+    cols = ["FIT101", "LIT201", "AIT301", "P602"]
     per = stage_thresholds(val, cols, q=0.99)
     fw = stage_thresholds_fw(val, cols, q=0.99)
     union = lambda th: (val >= np.array([th[s] for s in sorted(th)])).any(axis=1).mean()
-    assert union(per) > 0.03                    # independent stages: ~4 x 1%
-    assert abs(union(fw) - 0.01) < 0.002        # family-wise: the 1% budget
-    assert all(fw[s] > per[s] for s in per)     # stricter per stage
+    assert union(per) > 0.03
+    assert abs(union(fw) - 0.01) < 0.002
+    assert all(fw[s] > per[s] for s in per)
 
 
 def test_stage_ratio():
@@ -82,3 +82,5 @@ def test_slow_ramp_beats_rolling_baseline_but_not_envelope():
     slow = envelope_alarms(x[:, None], tol)[:, 0]
     assert not fast.any()
     assert slow.any() and np.argmax(slow) > 500
+
+   

@@ -1,23 +1,3 @@
-"""GDN: Graph Deviation Network (Deng & Hooi, AAAI 2021).
-
-Each sensor gets a learned embedding; a sensor's neighbours are the top-k most
-similar embeddings. A graph-attention layer forecasts every sensor's next value
-from its neighbours' recent history. The anomaly score is the largest
-robust-normalised forecast error across sensors, smoothed over time.
-
-Dense N x N implementation (no torch_geometric); N <= ~130 for SWaT/WADI.
-
-Error normalisation (`norm_stats`):
-  * "val"     : median/IQR of each sensor's validation error (fixed). Deployable.
-  * "test"    : median/IQR over the whole test set, as in the official code.
-                Not deployable: it looks at future data.
-  * "rolling" : original modification. Causal, drift-adaptive median/IQR over
-                the previous `norm_window` steps, warm-started with the
-                validation errors. Steps whose error already looks anomalous
-                (above the sensor's validation 99.9% score) are left out of
-                the statistics, so an attack is not learned as "normal".
-                Deployable: step t only uses errors from steps < t.
-"""
 import copy
 from typing import Literal
 
@@ -49,7 +29,6 @@ class _GDN(nn.Module):
         nn.init.normal_(self.att_j, std=0.1)
 
     def adjacency(self) -> torch.Tensor:
-        """Boolean (N, N): row i marks the top-k most cosine-similar other sensors."""
         v = F.normalize(self.embedding.weight.detach(), dim=1)
         sim = v @ v.T
         sim.fill_diagonal_(-float("inf"))
@@ -59,15 +38,14 @@ class _GDN(nn.Module):
         return adj
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        """x: (B, N, window) -> next-step forecast (B, N)."""
         B, N, _ = x.shape
         emb = self.embedding.weight
-        wx = self.lin(x)                                        # (B, N, d)
-        g = torch.cat([wx, emb.expand(B, -1, -1)], dim=-1)      # (B, N, 2d)
+        wx = self.lin(x)
+        g = torch.cat([wx, emb.expand(B, -1, -1)], dim=-1)
         e = F.leaky_relu((g @ self.att_i)[:, :, None] + (g @ self.att_j)[:, None, :], 0.2)
         allowed = self.adjacency() | torch.eye(N, dtype=torch.bool)
         alpha = torch.softmax(e.masked_fill(~allowed, -float("inf")), dim=-1)
-        z = alpha @ wx + self.gnn_bias                          # (B, N, d)
+        z = alpha @ wx + self.gnn_bias
         z = F.relu(self.bn_gnn(z.reshape(B * N, -1))).reshape(B, N, -1)
         h = z * emb
         h = F.relu(self.bn_out(h.permute(0, 2, 1))).permute(0, 2, 1)
@@ -84,11 +62,11 @@ class GDNDetector:
         self.window, self.embed_dim, self.topk = window, embed_dim, topk
         self.epochs, self.patience, self.batch, self.lr = epochs, patience, batch, lr
         self.smooth, self.norm_stats, self.seed = smooth, norm_stats, seed
-        self.norm_window, self.norm_gate = norm_window, norm_gate  # 8640 steps = 24 h at 10 s
+        self.norm_window, self.norm_gate = norm_window, norm_gate
         self.history: list[tuple[float, float]] = []
 
     def _xy(self, x: np.ndarray) -> tuple[torch.Tensor, torch.Tensor]:
-        w = sliding_windows(x[:-1], self.window)               # (T-w, w, N)
+        w = sliding_windows(x[:-1], self.window)
         xs = torch.from_numpy(np.ascontiguousarray(w.transpose(0, 2, 1)))
         return xs, torch.from_numpy(x[self.window:])
 
@@ -125,17 +103,12 @@ class GDNDetector:
         return self.calibrate(val)
 
     def calibrate(self, val: np.ndarray) -> "GDNDetector":
-        """Normalisation statistics from (normal) validation data.
-
-        Called by fit(); call it again to re-score a saved model with another
-        `norm_stats` / `norm_window` without retraining.
-        """
         val_err = self._abs_err(val)
         self._med = np.median(val_err, axis=0)
         q75, q25 = np.percentile(val_err, [75, 25], axis=0)
         self._iqr = q75 - q25
         static = (val_err - self._med) / (np.abs(self._iqr) + 1e-2)
-        self._gate = np.quantile(static, 0.999, axis=0)                   # per-sensor
+        self._gate = np.quantile(static, 0.999, axis=0)
         self._hist = val_err[-getattr(self, "norm_window", 8640):].astype(np.float32)
         return self
 
@@ -147,9 +120,8 @@ class GDNDetector:
         return self.model.adjacency().numpy()
 
     def sensor_scores(self, x: np.ndarray) -> np.ndarray:
-        """Per-sensor robust-normalised forecast error, (T, N)."""
         err = self._abs_err(x)
-        if self.norm_stats == "test":   # what the official code does
+        if self.norm_stats == "test":
             med = np.median(err, axis=0)
             q75, q25 = np.percentile(err, [75, 25], axis=0)
             iqr = q75 - q25
@@ -161,29 +133,27 @@ class GDNDetector:
         pad = np.repeat(norm[:1], len(x) - len(norm), axis=0)
         return np.concatenate([pad, norm])
 
-    def _rolling_stats(self, err: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """Per-step (T, N) median/IQR from the previous `norm_window` errors only."""
+    def _rolling_stats(self, err: np.ndarray, return_kept: bool = False):
         hist = self._hist
         n = len(hist)
 
         def stats(full: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-            r = pd.DataFrame(full).rolling(self.norm_window, min_periods=1)   # NaNs are skipped
-            med = r.median().shift(1).to_numpy()[n:]                          # shift: exclude step t
+            r = pd.DataFrame(full).rolling(self.norm_window, min_periods=1)
+            med = r.median().shift(1).to_numpy()[n:]
             iqr = (r.quantile(0.75) - r.quantile(0.25)).shift(1).to_numpy()[n:]
-            # no valid history (all gated out): fall back to the validation stats
             return np.where(np.isnan(med), self._med, med), np.where(np.isnan(iqr), self._iqr, iqr)
 
         med, iqr = stats(np.concatenate([hist, err]))
+        kept = err
         if getattr(self, "norm_gate", True):
-            # pass 2: drop steps that already look anomalous from the statistics
             z = (err - med) / (np.abs(iqr) + 1e-2)
-            gated = np.where(z > self._gate, np.nan, err)
-            med, iqr = stats(np.concatenate([hist, gated]))
-        return med, iqr
+            kept = np.where(z > self._gate, np.nan, err)
+            med, iqr = stats(np.concatenate([hist, kept]))
+        return (med, iqr, kept) if return_kept else (med, iqr)
 
     def score(self, x: np.ndarray) -> np.ndarray:
         s = self.sensor_scores(x).max(axis=1)
-        k = self.smooth + 1                       # official: mean of current + 3 previous
+        k = self.smooth + 1
         smoothed = np.convolve(s, np.ones(k) / k, mode="full")[: len(s)]
         smoothed[: k - 1] = s[: k - 1]
         return smoothed

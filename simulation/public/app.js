@@ -1,6 +1,7 @@
 import { mountPlant } from './plant.js';
 import { AttackController } from './attack-controller.js';
 import { LogFocus } from './log-focus.js';
+import { LiveFeed } from './live.js';
 const events=document.querySelector('#events');
 let plant,controller;
 const logFocus=new LogFocus(events,updateLogFade);
@@ -22,34 +23,64 @@ function log(kind,text,context={}){
  logFocus.refresh();
  updateLogFade();
 }
-function attack(stage,component){return controller.toggle({componentId:component.userData.id,stage,name:`${stage} / ${component.userData.id}`,component});}
+function componentObject(id){let found=null;plant.scene.traverse(o=>{if(!found&&o.userData.id===id&&o.userData.stage)found=o;});return found;}
 const status=await fetch('/api/status').then(r=>r.json()).catch(()=>({detector:'dummy'}));
-const intro=status.detector==='gdn'?'GDN detector · replayed SWaT attacks, simulated repairs':'Dummy detector · simulated attacks and repairs';
+const live=status.detector==='gdn-live'?new LiveFeed():null;
+const intro=live?'GDN detector · live SWaT feed · click equipment to inject an attack':'Dummy detector · simulated attacks and repairs';
+const injected=new Map();let nextAttackId=null;
+function attack(stage,component){const id=component.userData.id;return controller.toggle({componentId:id,stage,name:`${stage} / ${id}`,component});}
 try{
  plant=mountPlant(document.querySelector('canvas'),attack);
  controller=new AttackController({
   retryMisses:true,
   intro,
   repairDelay:3500,
-  onStart:target=>plant.select(target.stage,target.component),
-  onState:(id,state)=>plant.setState(id,state),
+  timeout:live?60000:10000,
+  idFactory:()=>nextAttackId??crypto.randomUUID(),
+  onStart:target=>{
+   const type=plant.select(target.stage,target.component);
+   if(!live)return type;
+   if(target.recorded)return `recorded attack ${target.recorded.event+1} (${target.recorded.rootCauses.join(', ')})`;
+   const variant=plant.states()[target.componentId]?.variant??0;
+   injected.set(target.componentId,target.attackId);
+   live.inject(target.attackId,target.componentId,variant).catch(()=>log('error',`${target.name} · injection failed`));
+   return `injected ${['step change','frozen reading','oscillating reading'][variant]}`;
+  },
+  onState:(id,state)=>{
+   plant.setState(id,state);
+   if(live&&(state==='resolved'||state==='stopped')&&injected.has(id)){live.stop(injected.get(id)).catch(()=>{});injected.delete(id);}
+  },
   onSuspicion:(stage,on)=>plant.setSuspicion(stage,on),
   onMonitoring:phase=>plant.setMonitoring(phase),
   onEvent:log,
-  detect:async(input,signal)=>{const response=await fetch('/api/attacks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input),signal});if(!response.ok)throw Error('API error');return response.json();}
+  detect:live?(input,signal)=>live.detect(input,signal):async(input,signal)=>{const response=await fetch('/api/attacks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input),signal});if(!response.ok)throw Error('API error');return response.json();}
  });
  controller.start();
 }catch(error){document.querySelector('#graphics-error').hidden=false;console.error(error);}
-// Auto mode starts one random attack every 2–3.5 s on idle equipment, with at most
-// four attacks open at one time. It is off by default. Turning it off stops new
-// attacks only; attacks already running continue to detection or repair.
+if(live&&plant){
+ const started=new Set();let lastEvent=null;
+ live.onTick(tick=>{
+  plant.setLive(tick);
+  for(const a of tick.attacks){
+   if(a.source!=='recorded'||started.has(a.id))continue;started.add(a.id);
+   const component=componentObject(a.componentId);
+   if(!component||controller.snapshot().some(t=>t.componentId===a.componentId))continue;
+   nextAttackId=a.id;
+   try{controller.toggle({componentId:a.componentId,stage:`P${a.stage}`,name:`P${a.stage} / ${a.componentId}`,component,recorded:a});}finally{nextAttackId=null;}
+  }
+  const running=new Set(tick.attacks.map(a=>a.id));
+  for(const t of controller.snapshot())if(t.attackId.startsWith('rec-')&&!running.has(t.attackId)&&t.state!=='repairing')controller.toggle(t);
+  const event=tick.recorded?.event??null;
+  if(event!==null&&event!==lastEvent&&!tick.recorded.components.length)log('attack',`recorded attack ${event+1} · target not documented`);
+  lastEvent=event;
+ });
+}
 const autoButton=document.querySelector('#auto');let autoTimer=null;
 function autoAttack(){
  if(!plant||!controller)return;
  const busy=new Set(controller.snapshot().map(t=>t.componentId));if(busy.size>=4)return;
  const free=plant.components().filter(c=>!busy.has(c.id));if(!free.length)return;
- const id=free[Math.floor(Math.random()*free.length)].id;let target=null;
- plant.scene.traverse(o=>{if(!target&&o.userData.id===id&&o.userData.stage)target=o;});
+ const target=componentObject(free[Math.floor(Math.random()*free.length)].id);
  if(target)attack(target.userData.stage,target);
 }
 function scheduleAuto(delay){autoTimer=setTimeout(()=>{autoAttack();scheduleAuto(2000+Math.random()*1500);},delay);}
@@ -61,4 +92,4 @@ if(!plant)autoButton.hidden=true;
 window.addEventListener('pagehide',()=>clearTimeout(autoTimer));
 window.__plant=plant;
 window.__attacks=controller;
-window.addEventListener('pagehide',()=>controller?.dispose());
+window.addEventListener('pagehide',()=>{controller?.dispose();live?.close();});

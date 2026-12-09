@@ -1,7 +1,3 @@
-"""Run one (dataset, model, seed) experiment and write results/<name>.json + scores.
-
-Example: python -m swatad.run --dataset swat --model gdn --seed 0
-"""
 import argparse
 import json
 import pickle
@@ -24,7 +20,6 @@ MODELS_DIR = Path("models")
 
 MODELS = {"pca": PCADetector, "iforest": IForestDetector, "usad": USADDetector, "gdn": GDNDetector}
 
-# Paper hyperparameters per dataset (see IMPLEMENTATION_PLAN.md, Design / Models).
 MODEL_DEFAULTS: dict[tuple[str, str], dict] = {
     ("swat", "pca"): {}, ("wadi", "pca"): {},
     ("swat", "iforest"): {}, ("wadi", "iforest"): {},
@@ -32,7 +27,7 @@ MODEL_DEFAULTS: dict[tuple[str, str], dict] = {
     ("swat", "gdn"): {"embed_dim": 64, "topk": 15}, ("wadi", "gdn"): {"embed_dim": 128, "topk": 30},
 }
 SEEDED = {"iforest", "usad", "gdn"}
-PERSIST_K, PERSIST_N = 3, 5  # alarm if >= 3 of the last 5 steps (50 s) exceed the threshold
+PERSIST_K, PERSIST_N = 3, 5
 
 
 def build(dataset: str, model: str, seed: int, epochs: int | None, extra: dict) -> object:
@@ -46,9 +41,8 @@ def build(dataset: str, model: str, seed: int, epochs: int | None, extra: dict) 
 
 def stage_localisation(dataset: str, labels: np.ndarray, stages: list[int],
                        stage_sets: dict[str, tuple[np.ndarray, np.ndarray]]) -> dict | None:
-    """Score which stage each alarm names against the SWaT root-cause labels."""
     if dataset != "swat":
-        return None          # no machine-readable root-cause list for WADI
+        return None
     try:
         raw = load_raw_test_labels(dataset)
     except (FileNotFoundError, OSError) as exc:
@@ -100,7 +94,7 @@ def main(argv: list[str] | None = None) -> dict:
         with src_path.open("rb") as f:
             det, train_seconds = pickle.load(f)
         print(f"loaded fitted model {src_path}")
-        if extra and hasattr(det, "calibrate"):   # new scoring settings: recompute statistics only
+        if extra and hasattr(det, "calibrate"):
             for k, v in extra.items():
                 setattr(det, k, v)
             det.calibrate(split.val)
@@ -122,7 +116,6 @@ def main(argv: list[str] | None = None) -> dict:
         "val_q999": threshold_val_quantile(val_scores, 0.999),
     }
     metrics = {k: evaluate(scores, labels, t) for k, t in thresholds.items()}
-    # Plant-aware alarms (original modification); k, n fixed a priori, not tuned on labels.
     persisted = k_of_n(scores >= thresholds["val_q999"], PERSIST_K, PERSIST_N)
     metrics["val_q999_persist"] = evaluate(persisted, labels, 0.5)
     # Two-timescale alarm (original modification): fast channel = the score above,

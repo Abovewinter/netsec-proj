@@ -58,8 +58,6 @@ def test_gdn_detects_spike_and_attributes(data):
     det = GDNDetector(window=5, embed_dim=16, topk=2, epochs=5, batch=32).fit(train, val)
     s = det.score(test)
     assert s.shape == (len(test),)
-    # the spike stays in the input window for `window` later forecasts and the
-    # score is a trailing 4-step mean, so the peak may lag; it must never lead
     assert SPIKE_T <= int(np.argmax(s)) <= SPIKE_T + 5 + 3
     sensor = det.sensor_scores(test)
     assert int(sensor[SPIKE_T].argmax()) == 2
@@ -76,12 +74,10 @@ def test_gdn_graph_topk(data):
 
 
 def test_gdn_rolling_norm_absorbs_drift_but_keeps_spike(data):
-    """A slow drift on one sensor stays flagged with fixed validation statistics
-    but fades under rolling normalisation; a sharp spike is still the top score."""
     train, val, _ = data
     test = make_sine(T=1500, seed=2)
-    test[:, 1] += np.linspace(0, 0.3, len(test)).astype(np.float32)   # slow drift
-    test[1400, 2] += 5                                                 # attack
+    test[:, 1] += np.linspace(0, 0.3, len(test)).astype(np.float32)
+    test[1400, 2] += 5
     det = GDNDetector(window=5, embed_dim=16, topk=2, epochs=5, batch=32).fit(train, val)
     static = det.sensor_scores(test)
     det.norm_stats, det.norm_window = "rolling", 150
@@ -93,7 +89,6 @@ def test_gdn_rolling_norm_absorbs_drift_but_keeps_spike(data):
 
 
 def test_gdn_rolling_is_causal(data):
-    """Changing the future must not change past scores."""
     train, val, test = data
     det = GDNDetector(window=5, embed_dim=16, topk=2, epochs=2, norm_stats="rolling",
                       norm_window=100).fit(train, val)

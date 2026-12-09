@@ -1,8 +1,3 @@
-"""One-off conversion of the raw iTrust files to Parquet.
-
-Output frames hold float32 signal columns (whitespace-stripped names) and an
-int8 ``label`` column (1 = attack). Timestamps are dropped.
-"""
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +11,6 @@ WADI_DROP = ["Row", "Date", "Time"]
 
 
 def normalise_swat_label(s: pd.Series) -> np.ndarray:
-    """'Normal' -> 0, anything else ('Attack', 'A ttack', ...) -> 1."""
     return (s.astype(str).str.strip() != "Normal").to_numpy(np.int8)
 
 
@@ -54,7 +48,6 @@ def convert_wadi(raw_dir: Path, out_dir: Path) -> None:
 
 
 def main() -> None:
-    """Convert every dataset whose raw files are present; skip the others."""
     OUT.mkdir(parents=True, exist_ok=True)
     swat, wadi = RAW / "swat", RAW / "wadi" / "WADI.A2_19 Nov 2019"
     if (swat / "SWaT_Dataset_Attack_v0.xlsx").exists():

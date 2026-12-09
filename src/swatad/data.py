@@ -1,9 +1,3 @@
-"""Load processed Parquet and apply the GDN preprocessing protocol.
-
-Protocol: median-downsample by 10, drop the first 2160 downsampled train rows
-(start-up transient), hold out the last 10% of train as validation, min-max
-scale with train statistics (test values are not clipped).
-"""
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -21,12 +15,13 @@ class Split:
     test: np.ndarray
     test_labels: np.ndarray
     columns: list[str]
+    lo: np.ndarray | None = None
+    hi: np.ndarray | None = None
 
 
 def downsample_median(
     x: np.ndarray, labels: np.ndarray | None, factor: int
 ) -> tuple[np.ndarray, np.ndarray | None]:
-    """Median of non-overlapping blocks; a block is an attack if >= 50% of its rows are."""
     n = len(x) // factor
     xd = np.median(x[: n * factor].reshape(n, factor, -1), axis=1)
     if labels is None:
@@ -44,16 +39,10 @@ def minmax_apply(x: np.ndarray, lo: np.ndarray, hi: np.ndarray) -> np.ndarray:
 
 
 def sliding_windows(x: np.ndarray, w: int) -> np.ndarray:
-    """Read-only (T-w+1, w, N) view over x."""
     return np.moveaxis(np.lib.stride_tricks.sliding_window_view(x, w, axis=0), -1, 1)
 
 
 def drifting_columns(val_scaled: np.ndarray, tol: float = 1.5) -> np.ndarray:
-    """Columns whose *validation* values already leave the train range by > tol x.
-
-    Uses normal data only (no test data, no labels): a sensor that drifts
-    before any attack is a data-quality fault, not an attack signal.
-    """
     return np.abs(val_scaled).max(axis=0) > tol
 
 
@@ -92,4 +81,5 @@ def load_split(
         keep = ~drifting_columns(val, drift_tol)
         train, val, test = train[:, keep], val[:, keep], test[:, keep]
         columns = [c for c, k in zip(columns, keep) if k]
-    return Split(train=train, val=val, test=test, test_labels=test_labels, columns=columns)
+        lo, hi = lo[keep], hi[keep]
+    return Split(train=train, val=val, test=test, test_labels=test_labels, columns=columns, lo=lo, hi=hi)

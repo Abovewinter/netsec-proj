@@ -1,4 +1,3 @@
-// Half-unit routing lattice. Obstacles include equipment and previously routed pipes.
 const STEP=.5;
 const key=p=>p.join(',');
 const same=(a,b)=>a.every((v,i)=>Math.abs(v-b[i])<1e-6);

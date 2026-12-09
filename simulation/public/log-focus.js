@@ -1,4 +1,3 @@
-// Keep the original rows and order. Focus changes presentation, never history.
 export class LogFocus {
  constructor(list,onLayout=()=>{}){
   this.list=list;this.onLayout=onLayout;this.rows=[];this.keys=new WeakMap();this.selected=null;
@@ -33,14 +32,12 @@ export class LogFocus {
  }
  matches(row,selected){return !selected||[...this.keys.get(row)].some(key=>this.keys.get(selected).has(key));}
  toggle(row,animate=true){this.focus(this.selected===row?null:row,animate);}
- // New rows inherit the filter in add(); live updates never replay the transition.
  refresh(){this.onLayout();}
  async focus(row,animate=true){
   if(row===this.selected)return;
   const list=this.list,version=this.version=(this.version??0)+1;
   if(!this.selected&&row)this.savedScroll=list.scrollTop;
   this.selected=row;
-  // Fade the old layout before changing it. Rows never cross readable text.
   const opacity=getComputedStyle(list).opacity;
   list.getAnimations().forEach(a=>a.cancel());
   const motion=animate&&!this.reduced.matches;

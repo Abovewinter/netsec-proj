@@ -1,4 +1,3 @@
-"""Classical baselines: PCA reconstruction error and Isolation Forest."""
 import numpy as np
 from sklearn.decomposition import PCA
 from sklearn.ensemble import IsolationForest
